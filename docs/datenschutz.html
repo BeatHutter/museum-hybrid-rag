@@ -6,7 +6,7 @@
   <title>Datenschutz – Museum-RAG</title>
   <meta name="description" content="Datenschutzerklärung der Projektseite Museum-RAG von Beat Hutter.">
   <link rel="alternate" hreflang="en" href="en/privacy.html">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261201e">
   <link rel="icon" href="assets/logo-rag.svg" type="image/svg+xml">
 </head>
 <body>
@@ -24,7 +24,7 @@
 <main class="wrap">
   <article class="prose">
     <h1>Datenschutzerklärung</h1>
-    <p class="small">Stand: 18. November 2026</p>
+    <p class="small">Stand: 1. Dezember 2026</p>
 
     <p>Diese Erklärung gilt für die Informations-Website <code>museum-rag.bh-automation.cloud</code> und beschreibt zudem transparent die Datenverarbeitung im zugrundeliegenden Prototypen «Museum-RAG». Es gilt das Schweizer Datenschutzgesetz (DSG).</p>
 
@@ -42,7 +42,7 @@
     <p>Wenn Sie per E-Mail oder über LinkedIn Kontakt aufnehmen, werden Ihre Angaben ausschliesslich zur Beantwortung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben.</p>
 
     <h2>4. Betrieb des RAG-Prototypen (Anwendung)</h2>
-    <p>Der auf dieser Website vorgestellte Chatbot-Prototyp läuft auf einer getrennten Server-Infrastruktur und ist derzeit nur für einen geschlossenen Nutzerkreis zu Test- und Evaluationszwecken zugänglich. Auf dieser öffentlichen Projektseite werden weder Originaldokumente noch Fotografien oder Personendaten aus dem Museumsbestand veröffentlicht.</p>
+    <p>Der auf dieser Website vorgestellte Chatbot-Prototyp läuft auf einer getrennten Server-Infrastruktur und ist derzeit nur für einen geschlossenen Nutzerkreis zu Test- und Evaluationszwecken zugänglich. Auf dieser öffentlichen Projektseite werden weder Originaldokumente noch Fotografien aus dem Museumsbestand veröffentlicht. Die Bildschirmfotos des Chats zeigen kurze Beispielantworten aus dem Testbetrieb; Namen von Personen aus jüngerer Zeit sind darin unkenntlich gemacht.</p>
     <ul>
       <li><strong>Hosting und Datenbank:</strong> Die Anwendung, die Vektordatenbank (Qdrant) und die Mediendateien werden in Docker-Containern auf einem virtuellen Server bei Hostinger (Serverstandort in der Europäischen Union) betrieben.</li>
       <li><strong>Sprachmodell und Vektorisierung:</strong> Zur Analyse von Suchanfragen, zur Relevanzbewertung (Reranking) und zur Formulierung der Antworten nutzt das System die Programmierschnittstelle (API) von OpenAI (OpenAI, L.L.C., USA; eingesetzte Modelle: <code>gpt-4o-mini</code> und <code>text-embedding-3-small</code>). Dabei werden der Fragetext sowie die relevanten Textauszüge aus dem Archivbestand an OpenAI übermittelt. Über die API übermittelte Daten werden von OpenAI gemäss deren API-Richtlinien nicht zum Training von Modellen verwendet. Siehe die <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">Datenschutzerklärung von OpenAI</a>.</li>

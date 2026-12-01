@@ -6,7 +6,7 @@
   <title>Museum-RAG – Beat Hutter</title>
   <meta name="description" content="Projektpräsentation: ein Chat-Assistent für ein Ortsmuseum, der Fragen zur Dorfgeschichte aus den eigenen Schriften beantwortet, jede Aussage mit Heft und Seite belegt und passende Fotos findet. Ein KI-Projekt von Beat Hutter.">
   <link rel="alternate" hreflang="en" href="en/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261201e">
   <link rel="icon" href="assets/logo-rag.svg" type="image/svg+xml">
 </head>
 <body>
@@ -14,10 +14,12 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/logo-rag.svg" alt="" width="36" height="36"><span>Museum <span class="wm-ai">RAG</span></span></a>
     <nav class="top-nav" aria-label="Hauptnavigation">
+      <a class="hide-sm" href="#chat">Chat</a>
       <a class="hide-sm" href="#beispiel">Beispiel</a>
       <a class="hide-sm" href="#ergebnisse">Ergebnisse</a>
-      <a class="hide-sm" href="#ueber-mich">Über mich</a>
+      <a class="hide-sm" href="#spielregeln">Grundsätze</a>
       <a class="hide-sm" href="#technik">Technik</a>
+      <a class="hide-sm" href="#ueber-mich">Über mich</a>
       <a href="datenschutz.html">Datenschutz</a>
       <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
     </nav>
@@ -26,13 +28,14 @@
 
 <main>
   <div class="wrap">
-    <section class="hero">
+    <section class="hero" id="projekt">
       <div class="hero-grid">
       <div class="hero-text">
-      <p class="eyebrow">Projektpräsentation · KI-Projekt von Beat Hutter</p>
+      <p class="eyebrow">Projektpräsentation · MVP im Testbetrieb · Stand 01.12.2026</p>
       <h1>Dorfgeschichte aus dem Archiv holen</h1>
-      <p class="subline">Antworten aus den eigenen Quellen, jede Aussage mit Heft und Seite belegt.</p>
-      <p class="lead">Alte Chroniken, Jahresschriften und Fotosammlungen stecken voller Geschichten über das eigene Dorf, liegen aber meist in Schachteln und PDF-Dateien. Für ein Ortsmuseum baue ich einen Chat-Assistenten, der dieses Wissen durchsuchbar macht. Wer nach einem alten Hof, einer Strasse oder einem Gewerbe fragt, bekommt Auskunft aus den Originalquellen und sieht die passenden Bilder dazu.</p>
+      <p class="subline">Antworten generiert aus den Schriften und dem Bildarchiv des Museums, jede Antwort mit Quellennachweis.</p>
+      <p class="lead">Viele Museen und Vereine besitzen einen grossen <strong>Schatz an Chroniken, Schriften und Fotos</strong>. Er liegt aber meist an schwer zugänglichen Orten, in Schachteln, Archivräumen oder verstreuten PDF-Dateien, und bekommt deshalb <strong>wenig Aufmerksamkeit</strong>, obwohl sich viele Menschen dafür interessieren würden.</p>
+      <p class="lead">Für das Dorfmuseum Birmensdorf mache ich diesen Bestand mit einem <strong>Chat-Assistenten</strong> zugänglich, zuerst für die Vereinsmitglieder, später für die Öffentlichkeit. Wer nach einem alten Hof, einer Strasse oder einem Gewerbe fragt, bekommt <strong>Auskunft aus den Originalquellen</strong> und sieht die <strong>passenden Bilder</strong> dazu. Eine einfache Suche nach festen Regeln reicht dafür nicht. Das System verbindet deshalb die Stichwortsuche mit einer semantischen Suche per KI, und ein KI-Sprachmodell formuliert die Antwort nur aus den Stellen, die im Bestand gefunden wurden. Dieses Verfahren heisst <strong>Retrieval-Augmented Generation (RAG)</strong>. So entsteht ein verlässliches Werkzeug, mit dem sich Schriften und Fotos eines Museums für alle einfach durchsuchen lassen.</p>
       <div class="actions">
         <a class="btn primary" href="https://www.linkedin.com/in/beat-hutter-2687414b/" target="_blank" rel="noopener"><svg class="in" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
         <a class="btn soft" href="https://github.com/BeatHutter/museum-hybrid-rag" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Projekt auf GitHub</a>
@@ -43,289 +46,184 @@
       </figure>
       </div>
       <div class="kpis">
-        <div class="kpi"><strong>1'786*</strong><span>Fotoeinträge und 24 Publikationen durchsuchbar, mit 8'331 Namen im Register</span></div>
-        <div class="kpi"><strong>98.7&nbsp;%*</strong><span>Trefferquote bei Fragen zu Namen und Adressen, im ersten Wurf 77.3&nbsp;%</span></div>
-        <div class="kpi"><strong>5 von 5*</strong><span>Fragen ohne Beleg korrekt mit «keine Angaben» beantwortet</span></div>
-        <div class="kpi"><strong>50 h*</strong><span>Arbeitsaufwand bis zum MVP, verteilt auf rund einen Monat</span></div>
+        <div class="kpi"><strong>24 Schriften</strong><span>zur Dorfgeschichte, in über 2'500 Textabschnitten durchsuchbar</span></div>
+        <div class="kpi"><strong>über 1'700 Fotos</strong><span>inventarisiert, aus einem Archiv von rund 15 GB Originalbildern</span></div>
+        <div class="kpi"><strong>über 8'000 Namen</strong><span>im Register: Personen, Gebäude, Adressen und Flurnamen</span></div>
+        <div class="kpi"><strong>über 120 h</strong><span>Aufwand seit Sommer 2026</span></div>
       </div>
-      <p class="notice"><strong>Status*: Prototyp im Testbetrieb.</strong> Das MVP (Minimum Viable Product, die erste voll funktionsfähige Version mit dem Kernumfang) ist fertig. Es hat das technische und funktionale Testing samt Evaluation durchlaufen. Der Test mit einer breiten Nutzerschaft steht noch aus. Der Chat läuft auf eigener Infrastruktur im Web und auf Telegram, ist aber nicht öffentlich zugänglich. Geöffnet wird er erst, wenn die Rechte mit dem Verein geklärt sind und der Verein zugestimmt hat.</p>
-      <p class="asof">* Stand 01.12.2026. Das Projekt wächst weiter, Zahlen und Status werden laufend nachgeführt.</p>
     </section>
 
-    <section id="projekt">
-      <h2>Das Projekt</h2>
-      <p class="section-lead">Ich baue einen Prototypen mit einem klaren Ziel: Die wertvollen Schriften und Fotos des Dorfmuseums Birmensdorf sollen für die Allgemeinheit zugänglich werden, besonders für die Menschen im Dorf. Nach ausgiebigen Tests mit Nutzerinnen und Nutzern soll der Chat live gehen. Das Verfahren heisst Retrieval-Augmented Generation (RAG): Das Sprachmodell antwortet nicht aus seinem eigenen Wissen, sondern aus Textstellen, die vorher im Bestand gefunden wurden.</p>
-      <div class="grid two">
-        <div class="card">
-          <h3>Die Ausgangslage</h3>
-          <p>Ein historischer Verein hat über Jahrzehnte Schriften zur Dorfgeschichte herausgegeben und ein umfassendes Fotoarchiv aufgebaut. Das Wissen steckt in PDF-Dateien und in der Museumsdatenbank MuseumPro, die auf FileMaker aufbaut. Wer heute etwas über einen Hof, eine Strasse oder eine Familie wissen will, muss die Hefte kennen oder sich mit jemandem vom Museum an den Computer oder in den Archivraum setzen.</p>
+    <section id="chat">
+      <h2>Der Chat: Funktionsweise und Screenshots</h2>
+      <div class="demo">
+        <div class="demo-text">
+          <p>Abfragen laufen über den Web-Chat oder Telegram, in normaler Sprache. Der Chat antwortet in ganzen Sätzen, setzt unter jede Antwort eine Quellenzeile mit Heft und Seite und zeigt passende Fotos aus dem Archiv: im Web als Galerie zum Blättern, auf Telegram bis zu zehn Bilder auf einmal.</p>
+          <p>Steht im Bestand nichts zur Frage, sagt der Chat das, statt etwas zu erfinden. Im Web-Chat lässt sich jede Antwort mit Daumen hoch oder runter bewerten.</p>
+          <p>Solange das Gespräch läuft, gehen die letzten Nachrichten bei jeder Frage mit. So versteht der Chat Folgefragen wie «Gibt es Fotos davon?». Ziel ist ein natürliches Gespräch, und genau das ist bei RAG-Chats die eigentliche Kunst (Conversational Design): Wo Verlässlichkeit zählt, braucht es feste Regeln, etwa bei Quellenzeile, «keine Angaben» und Begrüssung. Wo Sprache verstanden werden muss, braucht es die Beweglichkeit des Sprachmodells, etwa bei Rückbezügen und freien Formulierungen. Die Grenze so zu ziehen, dass sich das Gespräch natürlich anfühlt, braucht viele Runden. Die erste Version hängte selbst an ein «Hallo» fünfzehn rohe Textblöcke an.</p>
         </div>
-        <div class="card">
-          <h3>Der Bestand</h3>
-          <p>Eingearbeitet sind bisher 24 Publikationen in 2'543 Textabschnitten, darunter ein Band über die Kunstdenkmäler des ganzen Bezirks. Dazu kommen 1'786 inventarisierte Fotos, 1'557 davon mit dem Originalbild aus der Museumsdatenbank, und ein Register mit 8'331 Personen, Gebäuden, Adressen und Flurnamen. Im Archiv liegen weitere Schriften. Sie werden Schritt für Schritt ins System aufgenommen. Es ist der Bestand des Dorfmuseums Birmensdorf der Heimatkundlichen Vereinigung.</p>
-        </div>
+        <figure class="shots">
+          <div class="shots-row">
+            <a class="shot shot-wide" href="assets/chat-web.webp" target="_blank" rel="noopener">
+              <img src="assets/chat-web.webp" width="832" height="1175" loading="lazy" alt="Web-Chat: Auf die Frage nach dem alten Schulhaus antwortet der Chat in drei Absätzen, darunter die Quellenzeile mit Schriften und Seiten und ein Knopf zu den passenden Fotos im Archiv.">
+              <span class="shot-label">Web</span>
+            </a>
+            <a class="shot shot-phone" href="assets/chat-telegram.webp" target="_blank" rel="noopener">
+              <img src="assets/chat-telegram.webp" width="720" height="1392" loading="lazy" alt="Telegram auf dem Handy: Antwort auf die Frage nach der Lettenmatt mit Quellenzeile, dem Hinweis auf passende Archivfotos und einem Knopf, der die Fotos im Web-Chat öffnet. Für weitere Aspekte nennt der Chat ehrlich, dass die Schriften keine Angaben enthalten.">
+              <span class="shot-label">Telegram</span>
+            </a>
+          </div>
+          <figcaption><strong>Web:</strong> Antwort mit Quellenzeile und Knopf zu den passenden Fotos. <strong>Telegram:</strong> Antwort mit Quellenzeile und Fotohinweis, für fehlende Aspekte nennt der Chat die Lücke. Zum Vergrössern anklicken.</figcaption>
+        </figure>
       </div>
-      <h3 class="sub">Warum eine einfache KI-Suche nicht reicht</h3>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Stichwortsuche</span>
-          <h3>Findet Namen, versteht keine Bedeutung</h3>
-          <p>Die klassische Keyword-Suche (BM25) trifft Hofnamen, Familiennamen und Hausnummern genau. Sie scheitert aber, wenn die Frage andere Wörter benutzt als der Text: Wer nach «Müller» fragt, findet die Stelle über das «Mahlen» nicht. Ein Tippfehler führt ins Leere.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Vektorsuche</span>
-          <h3>Versteht Bedeutung, verwischt Namen</h3>
-          <p>Die semantische Suche über Embeddings findet Themen auch bei anderer Wortwahl. Genaue Namen und Zahlen erkennt sie schlecht: Die Hausnummer 2 liegt für sie nahe bei der 20, ein Hof nahe beim Nachbarhof. Im ersten Wurf erfand das Sprachmodell dazu gelegentlich Seitenzahlen.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Kombination</span>
-          <h3>Erst beides zusammen genügt</h3>
-          <p>Die hybride Suche fragt beide Verfahren gleichzeitig und führt die Ergebnisse zusammen. Namen und Adressen laufen zusätzlich über ein Register, das Tippfehler auffängt. Bei den Fotos gilt dasselbe: Namen und Adressen werden wortgenau in der Bildbeschreibung gesucht, Sachthemen wie «Schule» oder «Fasnacht» über die hybride Suche.</p>
-        </div>
-      </div>
-      <p class="notice"><strong>Hinweis:</strong> Auf dieser Seite und auf GitHub stehen keine Texte, Fotos oder Daten aus dem Museumsbestand. Die Rechte daran liegen beim Verein.</p>
+      <p class="notice"><strong>Hinweis:</strong> Der Chat ist derzeit nur für einen geschlossenen Testkreis zugänglich. Öffentlich zugänglich wird er erst, wenn die Persönlichkeits- und Urheberrechte geklärt sind und der Verein zugestimmt hat. Die Screenshots zeigen Beispielantworten aus dem Testbetrieb. Darüber hinaus stehen auf dieser Seite und auf GitHub keine Texte, Fotos oder Daten aus dem Museumsbestand.</p>
     </section>
 
     <section id="beispiel">
-      <h2>Eine Suche von A bis Z: die Frage nach der Mühle</h2>
-      <p class="section-lead">An einer einzelnen Frage zeigt sich, wie Intent Router, Register, Suche und Prüfung zusammenspielen und wo das System bewusst anhält.</p>
+      <h2>Der Ablauf einer Suche: die Frage nach der Mühle</h2>
+      <p class="section-lead">Hier steckt der Kern des Systems. An einer einzelnen Frage zeigt sich Schritt für Schritt, wann ein Sprachmodell aufgerufen wird, wann fester Programmcode entscheidet und wo das System bewusst anhält. Pro Frage gibt es bis zu drei Aufrufe an das Sprachmodell gpt-4o-mini von OpenAI, dazu einen an das Embedding-Modell. Jede Anfrage wird mit Antwortzeit, Zahl der Treffer und Bewertung protokolliert, ohne IP-Adressen und mit pseudonymer Sitzungskennung.</p>
       <ol class="steps">
-        <li><p><strong>Die Frage kommt an.</strong> Im Web-Chat oder auf Telegram fragt jemand: «Wer hat die Mühle betrieben?»</p></li>
-        <li><p><strong>Die Frage wird verstanden (Intent Router).</strong> Ein einziger Aufruf an das Sprachmodell erkennt die Absicht: Wissensfrage, Fotosuche, Frage zum Bestand oder Begrüssung. Er zieht Gegenstand und Ort aus der Frage (Entity Extraction) und formuliert bei Bedarf eine eigenständige Suchanfrage (Query Rewriting). Das Ergebnis kommt in einem festen Schema zurück und wird geprüft (Structured Outputs).</p></li>
-        <li><p><strong>Der Ort wird festgelegt (Metadaten-Filter).</strong> Im Verlauf des Testings zeigte sich, dass das Datenmodell einen Ort braucht. Darum wurde es erweitert: Jeder Textabschnitt trägt seither zwei Metadaten, die Art der Quelle und die Gemeinde. Nennt die Frage keine Gemeinde, gilt Birmensdorf. Der Filter lässt aus den Vereinsschriften alle Stellen zu, aus dem Band über den ganzen Bezirk nur die Abschnitte zu Birmensdorf.</p></li>
-        <li><p><strong>Suchen (Hybrid Search).</strong> Die semantische Suche über Embeddings (Dense Retrieval) und die Stichwortsuche BM25 (Sparse Retrieval) laufen parallel. Reciprocal Rank Fusion führt beide Ranglisten zu einer zusammen. Bei Namen und Adressen kommt eine wortgenaue Registersuche dazu, die Tippfehler per Fuzzy Matching auffängt.</p></li>
-        <li><p><strong>Prüfen (Reranking und Relevanzschwelle).</strong> Ein Sprachmodell bewertet jede gefundene Stelle auf einer Skala von 0 bis 3, nach dem Prinzip LLM-as-a-Judge. Liegt keine Stelle über der Schwelle, greift ein Guardrail: Das System meldet, dass im Bestand keine Angaben vorliegen, und erzeugt gar keine Antwort. So entsteht keine Halluzination.</p></li>
-        <li><p><strong>Antworten mit Beleg (Grounding).</strong> Das Sprachmodell schreibt die Antwort nur aus den geprüften Stellen und setzt nummerierte Marker. Die Quellenzeile mit Heft und Seite baut der Programmcode aus einem geprüften Katalog. So kann das Modell keine Seitenzahl erfinden.</p></li>
-        <li><p><strong>Die Folgefrage (Pronomenauflösung).</strong> «Gibt es Fotos davon?» Das «davon» wird aus dem Gesprächsverlauf aufgelöst. Die Fotosuche selbst kommt ohne generatives Sprachmodell aus: Namen sucht sie wortgenau, Sachthemen hybrid wie bei den Texten, und sie unterscheidet, was auf einem Bild zu sehen ist und wer es aufgenommen hat. Wo Regeln und Suche genügen, braucht es kein Sprachmodell. Das ist Best Practice: Es spart Kosten und Antwortzeit und macht das Ergebnis reproduzierbar.</p></li>
+        <li><p><strong>Die Frage kommt an.</strong> Im Web-Chat oder auf Telegram schreibt jemand: «Wer hat die Mühle betrieben?» Beide Oberflächen geben die Frage an dieselbe Programmierschnittstelle auf dem Server weiter, zusammen mit den letzten Nachrichten des Gesprächs.</p></li>
+        <li><p><strong>Erster Modellaufruf: Die Frage wird verstanden (Intent Router).</strong> Das Sprachmodell liest Frage und Gesprächsverlauf und füllt ein festes Formular aus (Structured Outputs): Was will die Person wissen? Welche Namen, Gebäude und Orte kommen vor? Wie lautet die Frage, eigenständig und vollständig formuliert (Query Rewriting)? Das Formular kommt an den Programmcode zurück, der es prüft (Pydantic), bevor es weitergeht.</p>
+          <div class="example"><span class="example-label">Vereinfachtes Beispiel</span>Frage: «Wer hat die Mühle betrieben?»<br>→ Absicht: Wissensfrage · Gegenstand: Mühle · Ort: Birmensdorf (Standard, weil keiner genannt ist)<br>→ Eigenständige Suchfrage: «Wer hat die Mühle in Birmensdorf betrieben?»</div></li>
+        <li><p><strong>Fester Code wählt den Weg.</strong> Ab hier entscheidet kein Sprachmodell, sondern Programmcode: Wissensfragen gehen in die Textsuche, Fotowünsche in die Fotosuche, beides kann gleichzeitig laufen. Fragen zum Bestand beantwortet der Katalog, Begrüssungen und themenfremde Fragen ein fester Text. Nennt das Formular einen Namen, gleicht der Code ihn mit dem Register ab und korrigiert Tippfehler.</p></li>
+        <li><p><strong>Der Ort wird festgelegt (Metadaten-Filter).</strong> Unter den Schriften ist ein grosser Band über die Kunstdenkmäler des ganzen Bezirks Dietikon. Er soll durchsuchbar sein, darf aber keine Mühlen aus Nachbargemeinden in die Antwort bringen. Darum trägt jeder Textabschnitt in der Datenbank ein Merkmal mit der Gemeinde, auf die er sich bezieht. Die Suche lässt aus den Vereinsschriften alle Stellen zu, aus dem Bezirksband nur die zu Birmensdorf. Fragt jemand ausdrücklich nach Dietikon, gilt Dietikon.</p></li>
+        <li><p><strong>Zwei Suchen in der Vektordatenbank (Hybrid Search).</strong> Die Textabschnitte liegen in Qdrant, einer Vektordatenbank auf dem eigenen Server. Mit der eigenständigen Suchfrage laufen dort zwei Suchen gleichzeitig. Die <em>semantische Suche</em> vergleicht Bedeutungen: Das Embedding-Modell wandelt die Frage in einen Zahlenvektor um, Qdrant sucht die Abschnitte mit den ähnlichsten Vektoren. So findet sie die Stelle über das «Mahlen», auch wenn nach dem «Müller» gefragt wird. Die <em>Stichwortsuche</em> (BM25) sucht dagegen die genauen Wörter und trifft Hof- und Familiennamen, die die semantische Suche verwischt. Ein Verfahren namens Reciprocal Rank Fusion führt beide Ranglisten zu einer zusammen. Bei Namen und Adressen sucht das System zusätzlich wortgenau, damit die Hausnummer 2 nicht die 20 trifft.</p></li>
+        <li><p><strong>Zweiter Modellaufruf: Prüfen (Reranking und Relevanzschwelle).</strong> Die besten rund drei Dutzend Fundstellen gehen noch einmal an dasselbe Sprachmodell, diesmal mit einer anderen Aufgabe: Es bewertet jede Stelle auf einer Skala von 0 (passt nicht) bis 3 (beantwortet die Frage direkt), nach dem Prinzip LLM-as-a-Judge. Liegt keine Stelle über der Schwelle, hält das System hier an und meldet, dass im Bestand keine Angaben vorliegen. Es entsteht gar keine Antwort, die erfunden sein könnte.</p></li>
+        <li><p><strong>Dritter Modellaufruf: Antworten mit Beleg (Grounding).</strong> Das Sprachmodell bekommt nur die geprüften Stellen und formuliert daraus die Antwort. Wo es eine Stelle verwendet, setzt es einen nummerierten Marker. Der Programmcode ersetzt die Marker durch die Quellenzeile mit Titel, Heft und Seite aus einem geprüften Katalog, so kann das Modell keine Seitenzahl erfinden. Findet die Fotosuche passende Bilder, erscheint unter der Antwort zusätzlich ein Knopf zur Galerie.</p></li>
+        <li><p><strong>Die Folgefrage.</strong> Das System merkt sich die letzten Nachrichten des Gesprächs und gibt sie beim nächsten Aufruf mit. Darum versteht es Rückbezüge wie «davon», «sie» oder «dort». Die Fotosuche selbst braucht danach kein generatives Sprachmodell mehr: Namen sucht sie wortgenau in den Bildbeschreibungen, Sachthemen hybrid wie bei den Texten, also mit Stichwortsuche und Embedding-Modell, und sie unterscheidet, wer auf einem Bild zu sehen ist und wer es aufgenommen hat.</p>
+          <div class="example"><span class="example-label">Vereinfachtes Beispiel</span>Folgefrage: «Gibt es Fotos davon?»<br>→ Absicht: Fotosuche · Gegenstand: Mühle · Ort: Birmensdorf<br>→ Eigenständige Suchfrage: «Gibt es Fotos der Mühle in Birmensdorf?»</div></li>
       </ol>
-      <p class="notice trap"><strong>Allgemeine und spezifische Quellen verbinden.</strong> Der Band über die Kunstdenkmäler des Bezirks Dietikon ist eine allgemeine Quelle. Er macht rund 60&nbsp;% des Textes aus und beschreibt auch Mühlen in Nachbargemeinden. Die Vereinsschriften sind spezifisch, sie handeln nur von Birmensdorf. Ohne Unterscheidung hätte die grosse Quelle die kleinen verdrängt und die Mühlen vermischt. Die Lösung ist ein Attribut, nach dem sich filtern lässt: Beim Einlesen bekommt jeder Abschnitt die Gemeinde als Metadatum. Seither bleibt die Antwort bei Birmensdorf, und die Frage nach den Mühlen in Dietikon funktioniert trotzdem. Das Muster gilt allgemein: Wer Quellen unterschiedlicher Reichweite in einem Index zusammenführt, braucht ein Merkmal, mit dem sich die Auswahl steuern lässt.</p>
-      <p class="facts-line"><strong>Observability:</strong> Jede Anfrage wird mit Antwortzeit, Zahl der Treffer und Bewertung protokolliert, ohne IP-Adressen und mit pseudonymer Sitzungskennung. So zeigt sich, welche Fragen offen bleiben und wo das System schwächelt. Heute liegt das Protokoll in einer eigenen SQLite-Datenbank. Geplant ist ein selbst betriebenes Observability-Werkzeug wie Langfuse, das jeden Schritt einer Anfrage nachvollziehbar macht (Tracing).</p>
     </section>
 
     <section id="ergebnisse">
       <h2>Was das System heute kann</h2>
-      <p class="section-lead">Sieben Fähigkeiten, gemessen gegen ein festes Testset (Ground Truth) mit 99 Testfällen in vier Suiten. Vom ersten Wurf bis zum MVP kamen die Verbesserungen aus drei Hebeln: saubere Daten in der Ingestion Pipeline, eine Suche, die je nach Frage den passenden Weg wählt, und Prüfschritte vor der Antwort. Jede Änderung wurde gemessen, bevor sie übernommen wurde. Alle Läufe nutzen gpt-4o-mini von OpenAI.</p>
+      <p class="section-lead">Sieben Fähigkeiten, gemessen gegen ein festes Testset (Ground Truth) mit rund hundert Testfällen in vier Suiten. Jede Änderung wird gemessen, bevor sie übernommen wird.</p>
       <div class="table-wrap">
         <table class="results">
-          <thead><tr><th scope="col">Fähigkeit</th><th scope="col">Was das System macht</th><th scope="col">Messgrösse</th><th scope="col">Erster Wurf → MVP*</th></tr></thead>
+          <thead><tr><th scope="col">Fähigkeit</th><th scope="col">Messgrösse</th><th scope="col">Erster Prototyp → heute</th></tr></thead>
           <tbody>
-            <tr><td>Namen und Adressen</td><td data-label="Was das System macht">Höfe, Strassen, Familien und Hausnummern werden wortgenau gesucht (Keyword-Filter mit Wortgrenzen). Die Hausnummer 2 trifft nicht die 20. Tippfehler fängt das Namensregister per Fuzzy Matching auf</td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Wurf → MVP*">77.3&nbsp;% → 98.7&nbsp;%</td></tr>
-            <tr><td>Sachthemen</td><td data-label="Was das System macht">Offene Fragen, etwa zur Schule oder zum Gewerbe, laufen über die hybride Suche. Ein Sprachmodell ordnet die Fundstellen nach Relevanz (LLM-Reranking)</td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Wurf → MVP*">45.0&nbsp;% → 79.4&nbsp;%</td></tr>
-            <tr><td>Fragen ohne Beleg</td><td data-label="Was das System macht">Steht im Bestand nichts zur Frage, sagt das System das. Eine Relevanzschwelle als Guardrail verhindert, dass überhaupt eine Antwort erzeugt wird</td><td data-label="Messgrösse">korrekt mit «keine Angaben» beantwortet</td><td class="cost" data-label="Erster Wurf → MVP*">4 von 5 → 5 von 5</td></tr>
-            <tr><td>Teilwissen</td><td data-label="Was das System macht">Bei mehrteiligen Fragen beantwortet das System den belegten Teil und nennt, wozu Angaben fehlen, statt die Lücke zu füllen</td><td data-label="Messgrösse">Lücken korrekt benannt</td><td class="cost" data-label="Erster Wurf → MVP*">4 von 4</td></tr>
-            <tr><td>Fotosuche</td><td data-label="Was das System macht">Sucht in 1'786 Einträgen, unterscheidet abgebildete Personen von Fotografierenden und filtert nach Jahren (Metadaten-Filter). Die Suche selbst braucht kein generatives Sprachmodell</td><td data-label="Messgrösse">richtige Bilder unter den ersten zehn (Recall@10)</td><td class="cost" data-label="Erster Wurf → MVP*">29.9&nbsp;% → 100.0&nbsp;%</td></tr>
-            <tr><td>Absicht erkennen</td><td data-label="Was das System macht">Der Intent Router unterscheidet Wissensfrage, Fotosuche, Frage zum Bestand und Begrüssung in einem einzigen Modellaufruf</td><td data-label="Messgrösse">richtig erkannte Fragen</td><td class="cost" data-label="Erster Wurf → MVP*">33 von 40 → 40 von 40</td></tr>
-            <tr><td>Folgefragen</td><td data-label="Was das System macht">«Wann wurde sie gebaut?» oder «Gibt es Fotos davon?» werden aus dem Gesprächsverlauf aufgelöst (Pronomenauflösung, Query Rewriting)</td><td data-label="Messgrösse">richtig verstandene Gesprächsschritte</td><td class="cost" data-label="Erster Wurf → MVP*">13 von 15 → 15 von 15</td></tr>
+            <tr><td><strong>Namen und Adressen</strong><span>Höfe, Strassen, Familien und Hausnummern werden wortgenau gesucht, Tippfehler fängt das Register auf</span></td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Prototyp → heute">77.3&nbsp;% → 98.7&nbsp;%</td></tr>
+            <tr><td><strong>Sachthemen</strong><span>Offene Fragen, etwa zur Schule oder zum Gewerbe, laufen über die hybride Suche mit Reranking</span></td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Prototyp → heute">45.0&nbsp;% → 79.4&nbsp;%</td></tr>
+            <tr><td><strong>Fragen ohne Beleg</strong><span>Steht im Bestand nichts zur Frage, sagt das System das, statt eine Antwort zu erzeugen</span></td><td data-label="Messgrösse">korrekt mit «keine Angaben» beantwortet</td><td class="cost" data-label="Erster Prototyp → heute">4 von 5 → 5 von 5</td></tr>
+            <tr><td><strong>Teilwissen</strong><span>Bei mehrteiligen Fragen beantwortet das System den belegten Teil und nennt, wozu Angaben fehlen</span></td><td data-label="Messgrösse">Lücken korrekt benannt</td><td class="cost" data-label="Erster Prototyp → heute">4 von 4</td></tr>
+            <tr><td><strong>Fotosuche</strong><span>Unterscheidet abgebildete Personen von Fotografierenden und filtert nach Jahren, ohne generatives Sprachmodell</span></td><td data-label="Messgrösse">richtige Bilder unter den ersten zehn (Recall@10)</td><td class="cost" data-label="Erster Prototyp → heute">29.9&nbsp;% → 100.0&nbsp;%</td></tr>
+            <tr><td><strong>Absicht erkennen</strong><span>Wissensfrage, Fotosuche, Frage zum Bestand oder Begrüssung, in einem einzigen Modellaufruf</span></td><td data-label="Messgrösse">richtig erkannte Fragen</td><td class="cost" data-label="Erster Prototyp → heute">33 von 40 → 40 von 40</td></tr>
+            <tr><td><strong>Folgefragen</strong><span>«Wann wurde sie gebaut?» oder «Gibt es Fotos davon?» werden aus dem Gesprächsverlauf aufgelöst</span></td><td data-label="Messgrösse">richtig verstandene Gesprächsschritte</td><td class="cost" data-label="Erster Prototyp → heute">13 von 15 → 15 von 15</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="below-table">Erster Wurf ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset wie das MVP. * Stand 16.11.2026; die Fotosuche wurde am 18.11.2026 nachgemessen und am 19.11.2026 repariert, am 30.11.2026 mit den Originalfotos erneut gemessen (gleiche Werte). Die Testfragen enthalten Inhalte aus dem Archiv und werden deshalb nicht veröffentlicht. Testset, Messgrössen und alle Zwischenschritte stehen in der <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/evaluation.md#deutsche-fassung" target="_blank" rel="noopener">Evaluation auf GitHub</a>.</p>
-      <div class="grid two cost-cards">
-        <div class="card">
-          <h3>Warum gpt-4o-mini</h3>
-          <p>Eine RAG-Suche braucht kein Frontier-Modell. Das Wissen kommt aus den gefundenen Textstellen. Das Modell muss sie verstehen, bewerten und sauber zusammenfassen, aber kein eigenes Wissen beisteuern. Ein früher Vergleich bestätigte das: Das grössere gpt-4o erreichte dieselbe Trefferquote, beantwortete aber nur 2 von 5 Fragen ohne Beleg korrekt, gpt-4o-mini dagegen 4 von 5. Mit der späteren Relevanzschwelle sind es heute 5 von 5. Dazu kostet das kleinere Modell pro Token rund ein Fünfzehntel. Im Sinne von FinOps fiel die Wahl deshalb auf gpt-4o-mini.</p>
-        </div>
-        <div class="card">
-          <h3>Eigener Code ohne Framework</h3>
-          <p>Viele KI-Anwendungen entstehen heute mit Frameworks wie LangChain oder LlamaIndex oder mit den Agent-SDKs der Modellanbieter, etwa von Anthropic, Google oder OpenAI. Sie bündeln wiederkehrende Bausteine und legen eine Abstraktionsschicht über den Python-Code. Hier habe ich bewusst darauf verzichtet: Ich wollte volle Transparenz und jeden Schritt einzeln sehen, messen und erklären können. Bei zwei Suchpfaden und einem Sprachmodell hätte ein Framework wenig vereinfacht. Die Orchestrierung ist deshalb eigener Python-Code mit FastAPI und Pydantic.</p>
-        </div>
-      </div>
+      <p class="below-table">Der erste Prototyp ist der Stand von Ende Oktober 2026. Die Werte gelten gegenüber diesem Testset: Wo 40 von 40 steht, besteht das System alle Fragen, die bisher formuliert wurden, nicht jede denkbare Frage. Das ist bei RAG-Systemen der übliche Weg. Ein Testset deckt zuerst die typischen Fälle ab und wächst dann mit schwierigeren Fragen, Grenzfällen (Edge Cases) und mit Fehlern, die Testerinnen und Tester im Betrieb melden. Jeder gemeldete Fehler wird zum neuen Testfall, damit er nicht wiederkommt. 100&nbsp;% sind dabei kein Ziel: Für jede Fähigkeit braucht es eine vernünftige Grenze, was gut genug ist, etwa bei Sachthemen, wo relevante und nur verwandte Stellen ineinander übergehen. Die Testfragen enthalten Inhalte aus dem Archiv und werden deshalb nicht veröffentlicht. Aufbau des Testsets, Messgrössen und alle Zwischenschritte stehen in der <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/evaluation.md#deutsche-fassung" target="_blank" rel="noopener">Evaluation auf GitHub</a>.</p>
+      <p class="below-table">Alle Läufe nutzen gpt-4o-mini von OpenAI. Eine wichtige Erkenntnis: Das grössere gpt-4o brachte keine besseren Treffer, kostet aber pro Token rund das Fünfzehnfache. Viel gebracht hat dagegen die Bereinigung der Daten beim Einlesen, etwa über 5'000 durch Silbentrennung zerrissene Wörter.</p>
     </section>
 
     <section id="spielregeln">
-      <h2>Die Spielregeln: Governance in acht Grundsätzen</h2>
-      <p class="section-lead">Diese Grundsätze legen fest, wie das System mit Quellen, Personen und Daten umgeht. Umgesetzt sind sie im Code und in der Infrastruktur, die noch offenen Punkte vor der Öffnung für die Bevölkerung.</p>
+      <h2>Sicherheit und Governance in neun Grundsätzen</h2>
+      <p class="section-lead">Diese Grundsätze legen fest, wie das System mit Quellen, Personen und Daten umgeht. Die meisten sind im Code und in der Infrastruktur umgesetzt. Offen ist vor dem Public Go-live die Klärung der Persönlichkeitsrechte der Menschen, die in den Schriften genannt oder auf den Fotos zu sehen sind, und der Urheberrechte an Texten und Fotos (Grundsatz 6).</p>
       <ol class="principles">
-        <li><div><h3>Deterministisch vor Sprachmodell</h3><p>Was feste Regeln zuverlässig erledigen, läuft ohne Sprachmodell: Namensabgleich, Fotosuche, Quellenzeile, Fragen zum Bestand aus dem Katalog und Begrüssungen. Das Modell kommt dort zum Einsatz, wo Sprache verstanden oder Relevanz abgewogen werden muss. Das hält das System reproduzierbar, günstig und schnell.</p></div></li>
-        <li><div><h3>Keine Aussage ohne Beleg im Bestand</h3><p>Jede Antwort stützt sich auf gefundene Textstellen (Grounding). Erreichen diese nach dem Reranking die Relevanzschwelle nicht, bricht das System vor der Antwort ab und meldet, dass im Bestand keine Angaben vorliegen. Diese Schwelle ist der wichtigste Guardrail gegen Halluzinationen.</p></div></li>
-        <li><div><h3>Code baut die Quellenangabe</h3><p>Das Sprachmodell setzt im Text nur Verweismarker. Die sichtbare Quellenzeile mit Titel, Heftnummer und Seite erzeugt der Programmcode aus dem Katalog (deterministische Zitate).</p></div></li>
-        <li><div><h3>Rechte am Inhalt wahren</h3><p>Texte, Fotos und Bestandsdaten gehören zum Bestand des Vereins. Sie liegen nicht im öffentlichen Repository, auch die Testfragen nicht, weil sie Inhalte aus dem Archiv enthalten. Die Rechte für eine öffentliche Nutzung werden mit dem Verein geklärt.</p></div></li>
-        <li><div><h3>Persönlichkeits- und Urheberrechte: Öffnung erst nach Klärung</h3><p>Die Schriften nennen viele Menschen, lebende und verstorbene, mit Wohnorten und Liegenschaften, und das Fotoarchiv zeigt sie. Der grösste Teil dürfte unproblematisch sein. Aber wer in einem gedruckten Heft vorkommt, hat damit nicht automatisch einer digitalen Suche zugestimmt: Aus einem Heft, das man im Museum in die Hand nimmt, wird eine Suche, die jeden Namen sofort findet. Dazu kommen die Urheberrechte der Autorinnen, Autoren und Fotografen. Die Rechtslage ist recherchiert. Vor dem Livegang gelten deshalb fünf Regeln: eine Rechteliste pro Schrift mit schriftlicher Zustimmung der Autoren oder ihrer Erben; Standardwerke Dritter nur mit Erlaubnis des Herausgebers; erkennbare lebende Personen auf Fotos nur mit Einwilligung, sonst zurückhalten oder unkenntlich machen (Privacy by Design); sensible Passagen aus der Suche ausschliessen; ein einfacher Weg für Widerspruch und Löschung. Bis dahin bleibt der Chat geschlossen. Geöffnet wird er erst nach dieser Klärung und mit Zustimmung des Vereins. Eine allgemeine Übersicht für ähnliche Projekte steht unter <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/legal-considerations.md#deutsche-fassung" target="_blank" rel="noopener">Rechtliche Punkte</a> auf GitHub.</p></div></li>
-        <li><div><h3>Abgesicherte Schnittstellen</h3><p>Das System folgt dem Prinzip Least Privilege und hält die Angriffsfläche klein. Programmierschnittstelle und Vektordatenbank sind von aussen nicht erreichbar, die Container sind im Docker-Netz voneinander getrennt (Netzwerksegmentierung). Von aussen erreichbar sind nur die Web-Oberfläche und der Telegram-Webhook, beide über einen Reverse Proxy mit TLS-Verschlüsselung. Der Webhook prüft ein geheimes Token, und ein Rate Limiter begrenzt die Anfragen pro Sitzung. Wartung und Datenupload laufen über einen SSH-Tunnel.</p></div></li>
-        <li><div><h3>Messen vor dem Ändern</h3><p>Jede Anpassung an Aufbereitung, Suche oder Prompts durchläuft vor der Übernahme die Evaluation über alle vier Testsuiten. Die Evals dienen als Regressionstests: Eine Verbesserung an einer Stelle darf keine andere verschlechtern.</p></div></li>
-        <li><div><h3>Observability und Transparenz</h3><p>Das System soll nachvollziehbar sein und dabei so wenig Personendaten wie möglich speichern. Protokolle zeigen, was der Chat bei jeder Anfrage getan hat, und machen Fehler und Lücken sichtbar. Weil Fragen selbst Namen oder Adressen enthalten können, gilt Datenminimierung: keine IP-Adressen, pseudonyme Sitzungskennung. Der Chat weist darauf hin, dass eine KI antwortet und was protokolliert wird, wie es der EU AI Act seit August 2026 für Chatbots verlangt. Nach 90 Tagen löscht das System die Fragetexte automatisch, übrig bleibt eine anonyme Statistik. Beim geplanten Wechsel auf Langfuse werden Personendaten vor dem Speichern maskiert.</p></div></li>
+        <li><div><h3>Deterministisch vor Sprachmodell</h3><p>Was feste Regeln zuverlässig erledigen, läuft ohne Sprachmodell: Namensabgleich, Fotosuche, Quellenzeile, Fragen zum Bestand und Begrüssungen. Das Modell kommt dort zum Einsatz, wo Sprache verstanden oder Relevanz abgewogen werden muss.</p></div></li>
+        <li><div><h3>Keine Aussage ohne Beleg im Bestand</h3><p>Jede Antwort stützt sich auf gefundene Textstellen (Grounding). Erreichen diese die Relevanzschwelle nicht, bricht das System vor der Antwort ab und meldet, dass im Bestand keine Angaben vorliegen.</p></div></li>
+        <li><div><h3>Nur Fragen zum Dorf und zum Archiv</h3><p>Themenfremde Anfragen erkennt der Intent Router und beantwortet sie mit einem festen Text, ohne weiteren Modellaufruf. Antworten entstehen nur aus Stellen des eigenen Bestands, und das Sprachmodell von OpenAI bringt eigene Sicherheitsfilter mit. Für einen geschlossenen Testkreis genügt das. Vor dem Public Go-live kommt ein eigener Test mit gezielten Täuschungs- und Missbrauchsversuchen dazu (Red Teaming, Prompt Injection).</p></div></li>
+        <li><div><h3>Code baut die Quellenangabe</h3><p>Das Sprachmodell setzt im Text nur Verweismarker. Die sichtbare Quellenzeile mit Titel, Heft und Seite erzeugt der Programmcode aus dem Katalog.</p></div></li>
+        <li><div><h3>Rechte am Inhalt wahren</h3><p>Texte, Fotos und Bestandsdaten gehören dem Verein. Sie liegen nicht im öffentlichen Repository, auch die Testfragen nicht, weil sie Inhalte aus dem Archiv enthalten.</p></div></li>
+        <li><div><h3>Public Go-live erst nach Klärung der Persönlichkeits- und Urheberrechte</h3><p>Wer in einem gedruckten Heft vorkommt, hat damit nicht einer digitalen Suche zugestimmt, die jeden Namen sofort findet. Bevor der Chat öffentlich wird, braucht es deshalb eine Rechteliste pro Schrift mit Zustimmung der Autoren oder ihrer Erben, eine Regel für Fotos lebender Personen und einen einfachen Weg für Widerspruch und Löschung. Für Vereinsmitglieder, die den Bestand ohnehin nutzen, kann der Chat früher öffnen, mit persönlichem Zugang und geprüfter Identität. Eine allgemeine Übersicht steht unter <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/legal-considerations.md#deutsche-fassung" target="_blank" rel="noopener">Rechtliche Punkte</a> auf GitHub.</p></div></li>
+        <li><div><h3>Abgesicherte Schnittstellen</h3><p>Von aussen erreichbar sind nur die Web-Oberfläche und der Telegram-Webhook, beide über einen Reverse Proxy mit TLS-Verschlüsselung (Least Privilege). Programmierschnittstelle und Vektordatenbank bleiben im internen Docker-Netz, ein Rate Limiter begrenzt die Anfragen pro Sitzung.</p></div></li>
+        <li><div><h3>Messen vor dem Ändern</h3><p>Jede Anpassung an Aufbereitung, Suche oder Prompts durchläuft vor der Übernahme alle vier Testsuiten. Eine Verbesserung an einer Stelle darf keine andere verschlechtern.</p></div></li>
+        <li><div><h3>Transparenz und Datenminimierung</h3><p>Der Chat weist darauf hin, dass eine KI antwortet und was protokolliert wird, wie es der EU AI Act für Chatbots verlangt. Das Protokoll speichert keine IP-Adressen, nur eine pseudonyme Sitzungskennung, und löscht die Fragetexte nach 90 Tagen.</p></div></li>
       </ol>
-    </section>
-
-    <section id="gelernt">
-      <h2>Erkenntnisse</h2>
-      <p class="section-lead">Was ich aus dem Projekt mitnehme. Die Liste wächst mit dem Projekt.</p>
-      <ul class="lessons">
-        <li><strong>Saubere Daten bringen mehr als ein grösseres Modell.</strong><span>In der Data Ingestion Pipeline wurden über 5'400 durch Silbentrennung zerrissene Wörter repariert, Sätze über Seitengrenzen zusammengeführt und Verzeichnisseiten als Scheintreffer ausgefiltert (Data Cleansing). Das hob die Trefferquote, ohne dass am Modell etwas geändert wurde.</span></li>
-        <li><strong>Die Ingestion Pipeline läuft vollautomatisch.</strong><span>Vom Einlesen der PDFs und der Fotoliste bis zum fertigen Index läuft alles in Python, kein Handgriff in Excel ist mehr nötig. Entwurf und Bau der Pipeline liessen sich zu einem grossen Teil einem Frontier-Modell übergeben, und das Ergebnis lief praktisch fehlerfrei. Neue Bestände lassen sich so mit wenig Aufwand nachladen.</span></li>
-        <li><strong>Ein grösseres Modell bringt nicht automatisch mehr.</strong><span>gpt-4o fand nicht mehr als gpt-4o-mini, erfand aber öfter Antworten, wo im Bestand nichts stand. Für RAG zählt, was die Suche liefert, nicht die Grösse des Modells.</span></li>
-        <li><strong>Für Namen braucht es ein Register.</strong><span>Die Vektorsuche findet Themen, aber keine genaue Hausnummer. Namen und Adressen laufen deshalb über eine wortgenaue Suche und ein Register, das Tippfehler auffängt.</span></li>
-        <li><strong>Jede Änderung wird gemessen.</strong><span>Mehrere Ideen, die gut klangen, haben sich in der Messung nicht bewährt, etwa das grössere Modell oder die Suche über KI-Zusammenfassungen der Texte. Ohne Testset gibt es keine belastbare Aussage zur Qualität.</span></li>
-        <li><strong>Ein natürliches Gespräch ist Designarbeit.</strong><span>Conversation Design ist der anspruchsvollste Teil von Conversational AI. Ein RAG-Chat braucht feste Regeln dort, wo Verlässlichkeit zählt (Quellenzeile, «keine Angaben», Begrüssung), und die Beweglichkeit des Sprachmodells dort, wo Sprache verstanden werden muss (Folgefragen, Rückbezüge, freie Formulierungen). Eine frühe Version hängte selbst an ein «Hallo» fünfzehn rohe Textblöcke an. Die Grenze zwischen Regel und Modell so zu ziehen, dass sich das Gespräch natürlich anfühlt, braucht viele Runden.</span></li>
-      </ul>
-    </section>
-
-    <section id="ueber-mich">
-      <h2>Wer dahinter steht und wie ich arbeite</h2>
-      <div class="about">
-        <div>
-          <p>Ich bin Beat Hutter, Business Analyst und Product Owner aus dem Raum Zürich, mit Schwerpunkt Automation und KI. Rund zwanzig Jahre lang habe ich bei Credit Suisse und UBS grosse, unternehmenskritische Planungs- und Reportingsysteme der Finanzabteilung verantwortet, für Aufbau und Weiterentwicklung (Change) ebenso wie für den Betrieb (Run). In diesem Umfeld gilt: keine Zahl ohne Kontrolle, keine Änderung ohne Freigabe.</p>
-          <p>Seit 2024 liegt der Fokus auf KI und Automation, auch mit Low- und No-Code-Werkzeugen, dazu Weiterbildungen in KI-Strategie, im Bau von Agenten und in AI Governance (AIGP). In diesem Projekt kommt beides zusammen: das systematische Testen und Kontrollieren von Abläufen und Ergebnissen, wie es im Finanzbereich einer Bank üblich ist, und die Möglichkeiten der modernen generativen KI.</p>
-          <h3>Warum dieses Projekt</h3>
-          <p>Mein Vater ist im Dorfmuseum für die Datenbank verantwortlich. Seit seiner Pensionierung pflegt er sie, verfasst Schriften für den Verein und hat den grössten Teil des Fotoarchivs geordnet. Daraus entstand die Idee, mit KI zu helfen: Die Schriften und Fotos sollen sich so durchsuchen lassen, wie es den Interessen des Vereins entspricht, und später einer breiteren Öffentlichkeit offenstehen. Das Projekt treibe ich zusammen mit meinem Vater voran.</p>
-          <p>Der Anwendungsfall lässt sich gut auf Unternehmen übertragen: Archive, Handbücher, Richtlinien und Dokumentationen stellen dieselbe Aufgabe, Wissen aus unterschiedlichsten Dokumenten und Wissensquellen verlässlich und mit Beleg zugänglich zu machen.</p>
-          <h3>Wie ich arbeite</h3>
-          <p>Richtung, Entscheide und Tests liegen bei mir. Vor jedem Baustein wird geklärt, ob ein Schritt deterministisch gelöst werden kann oder ein Sprachmodell braucht. Grundsatzfragen werden vorher entschieden und mit Begründung festgehalten, inzwischen in 24 Architecture Decision Records.</p>
-          <p>Strategie und Konzept entstehen in einem eigenen Projekt in Claude Cowork. Code und Tests entstehen mit Claude Code in der Entwicklungsumgebung VS Code, teils auch mit Google Antigravity und den Gemini-Modellen: Ist das Kontingent bei Anthropic aufgebraucht, geht es dort weiter. So reichen zwei Abos zu je 20 Dollar auch an arbeitsreichen Tagen.</p>
-          <p>Das Projekt ist in Etappen entstanden: Datenbank und Einlesen, Suche und Sprachmodell, Web-Chat und Telegram, danach mehrere Runden zur Suchqualität mit Messung, zuletzt Schutz der Schnittstellen und Protokoll. Jede Etappe hatte ein Ziel und eine Abnahme. Dokumentiert und versioniert sind Fortschritt, Entscheide, Architektur und Messwerte pro Testlauf. Öffentlich auf GitHub sind diese Seite und das README. Code und Architektur folgen schrittweise mit einem erfundenen Demo-Datensatz, die Testsets bleiben privat.</p>
-        </div>
-        <div class="card facts">
-          <h3>Zeit und Kosten*</h3>
-          <dl>
-            <dt>Aufwand</dt><dd>Rund 50 Stunden Arbeit bis zum MVP, verteilt auf etwa einen Monat</dd>
-            <dt>Lizenzkosten</dt><dd>Keine (Open Source: Qdrant, FastAPI, Streamlit)</dd>
-            <dt>Betrieb</dt><dd>Eigener Linux-Server in Europa</dd>
-            <dt>Sprachmodell</dt><dd>gpt-4o-mini von OpenAI, abgerechnet nach Verbrauch</dd>
-            <dt>Nicht eingerechnet</dt><dd>Abos für die KI-Entwicklungswerkzeuge</dd>
-          </dl>
-          <p class="asof">* Stand 16.11.2026</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="roadmap">
-      <h2>Stand und Ausblick</h2>
-      <p class="section-lead">Das MVP läuft im Testbetrieb (Stand 01.12.2026). Die Rechtslage ist recherchiert. Als Nächstes folgen die Klärung der Rechte pro Schrift und Tests mit einer breiteren Nutzerschaft. Vor der Öffnung legen wir mit dem Verein das Betriebsmodell fest.</p>
-      <div class="roadmap">
-        <div class="phase now">
-          <h3>In Betrieb</h3>
-          <div class="when">MVP, Stand 01.12.2026</div>
-          <ul>
-            <li><strong>Hybride Suche</strong> auf Qdrant (2'543 Textabschnitte, 1'786 Fotoeinträge, 1'557 davon mit Originalfoto)</li>
-            <li><strong>Intent Router</strong> mit Auflösung von Folgefragen und Namensregister (8'331 Einträge)</li>
-            <li><strong>Reranking</strong> und kalibrierte Relevanzschwelle</li>
-            <li><strong>Quellenzeile aus Code</strong> für Web-Chat und Telegram</li>
-            <li><strong>Schutz der Schnittstellen</strong> mit Rate Limiting und pseudonymem Protokoll</li>
-            <li><strong>Transparenz im Chat:</strong> KI-Hinweis, Löschung der Fragetexte nach 90 Tagen</li>
-          </ul>
-        </div>
-        <div class="phase">
-          <h3>Als Nächstes</h3>
-          <div class="when">laufender Ausbau</div>
-          <ul>
-            <li><strong>Rechte pro Schrift klären:</strong> Rechteliste, Zustimmung von Autoren und Herausgebern, Regel für Fotos lebender Personen, Weg für Widerspruch und Löschung</li>
-            <li><strong>Datenschutz im Fotoarchiv:</strong> wo nötig, aktuelle Personen unkenntlich machen</li>
-            <li><strong>User-Tests</strong> mit ausgewählten Personen aus Verein und Dorf</li>
-            <li><strong>Code auf GitHub,</strong> schrittweise und mit erfundenem Demo-Datensatz</li>
-          </ul>
-        </div>
-        <div class="phase">
-          <h3>Danach</h3>
-          <div class="when">Erweiterung</div>
-          <ul>
-            <li><strong>Betriebsmodell</strong> mit dem Verein: Unterhalt, Zuständigkeiten, Kosten</li>
-            <li><strong>Öffnung für die Bevölkerung</strong> nach Zustimmung des Vereins</li>
-            <li><strong>Weitere Schriften einarbeiten,</strong> mit Texterkennung (OCR) für neu gescannte Bestände</li>
-            <li><strong>Observability mit Langfuse</strong> statt eigener Protokolltabelle</li>
-          </ul>
-        </div>
-        <div class="phase">
-          <h3>Ideen für die Zukunft</h3>
-          <div class="when">mögliche Erweiterungen</div>
-          <ul>
-            <li><strong>Self-Service-Ingestion:</strong> Der Verein lädt neue Dokumente und Fotos selbst hoch, die Pipeline arbeitet sie automatisch ein</li>
-            <li><strong>Bildsuche über Bildinhalte</strong> mit multimodalen Embeddings, auch für unbeschriftete Fotos</li>
-            <li><strong>Lokaler Cross-Encoder</strong> für schnelleres Reranking ohne externen Aufruf</li>
-            <li><strong>Auswertung für das Archiv:</strong> welche Fragen offen bleiben</li>
-          </ul>
-        </div>
-      </div>
     </section>
 
     <section id="technik">
-      <h2>Architektur und Technik</h2>
-      <p class="section-lead">Für alle, die tiefer einsteigen wollen. Eine Anfrage durchläuft sechs Schichten, von der Benutzeroberfläche bis zum Speicher.</p>
+      <h2>Architektur und Tech-Stack</h2>
+      <p class="section-lead">Eine Anfrage durchläuft sechs Schichten, von der Oberfläche bis zum Speicher. Nur das Sprachmodell und das Embedding-Modell laufen über die API von OpenAI, alles andere auf einem eigenen Server in Europa.</p>
       <div class="arch">
         <div class="arch-stack">
           <div class="layer">
-            <div class="layer-name">Benutzeroberflächen<small>Zugang für Nutzer</small></div>
-            <div class="chips"><span class="chip">Web-Chat (Streamlit)</span><span class="chip">Telegram-Bot</span><span class="chip">Traefik Reverse Proxy (TLS)</span></div>
+            <div class="layer-name">Oberflächen<small>Zugang für Nutzer</small></div>
+            <div class="chips"><span class="chip">Web-Chat (Streamlit)</span><span class="chip">Telegram-Bot</span><span class="chip gov">Reverse Proxy mit TLS</span></div>
           </div>
-          <div class="arrow">▼</div>
-          <div class="layer gov">
-            <div class="layer-name">Schutzschicht<small>API und Governance</small></div>
-            <div class="chips"><span class="chip gov">Interne Docker-Netztrennung</span><span class="chip gov">Rate Limiting (Sliding Window)</span><span class="chip gov">Webhook Secret Token</span><span class="chip gov">Kein offener Datenbank-Port</span></div>
+          <div class="layer">
+            <div class="layer-name">Schutzschicht<small>Zugriff begrenzen</small></div>
+            <div class="chips"><span class="chip gov">Interne Docker-Netztrennung</span><span class="chip gov">Rate Limiting</span><span class="chip gov">Webhook Secret Token</span><span class="chip gov">Kein offener Datenbank-Port</span></div>
           </div>
-          <div class="arrow">▼</div>
           <div class="layer">
             <div class="layer-name">Planung und Register<small>Verstehen und Normieren</small></div>
-            <div class="chips"><span class="chip">Intent Router (ein Modellaufruf)</span><span class="chip">Pronomenauflösung</span><span class="chip">Ortsfokus</span><span class="chip">Namensregister im Arbeitsspeicher</span><span class="chip">Tippfehler-Korrektur (Fuzzy Matching)</span></div>
+            <div class="chips"><span class="chip">Intent Router</span><span class="chip">Folgefragen auflösen</span><span class="chip">Ortsfokus</span><span class="chip">Namensregister mit Tippfehler-Korrektur</span><span class="chip gov">Themenfremdes abweisen</span></div>
           </div>
-          <div class="arrow">▼</div>
           <div class="layer">
-            <div class="layer-name">Suche und Prüfung<small>Retrieval und Relevanzschwelle</small></div>
-            <div class="chips"><span class="chip">Qdrant Hybrid Search (RRF)</span><span class="chip">Wortgenaue Registersuche</span><span class="chip">LLM-Reranker</span><span class="chip gov">Relevanzschwelle gegen Halluzination</span><span class="chip plan">Lokaler Cross-Encoder</span></div>
+            <div class="layer-name">Suche und Prüfung<small>Retrieval</small></div>
+            <div class="chips"><span class="chip">Hybride Suche (RRF)</span><span class="chip">Wortgenaue Registersuche</span><span class="chip">LLM-Reranker</span><span class="chip gov">Relevanzschwelle</span><span class="chip plan">Lokaler Cross-Encoder</span></div>
           </div>
-          <div class="arrow">▼</div>
           <div class="layer">
             <div class="layer-name">Antwort und Zitate<small>Synthese und Belege</small></div>
-            <div class="chips"><span class="chip">Antwort mit Belegmarkern</span><span class="chip gov">Lückenbenennung bei Teilwissen</span><span class="chip gov">Deterministische Quellenzeile</span><span class="chip">Paralleler Foto-Hinweis</span></div>
+            <div class="chips"><span class="chip">Antwort mit Belegmarkern</span><span class="chip gov">Lücken benennen</span><span class="chip gov">Quellenzeile aus Code</span><span class="chip">Paralleler Foto-Hinweis</span></div>
           </div>
-          <div class="arrow">▼</div>
           <div class="layer">
-            <div class="layer-name">Speicher und Modelle<small>Index und Betrieb</small></div>
-            <div class="chips"><span class="chip">Qdrant Vektordatenbank</span><span class="chip">Katalog der Schriften</span><span class="chip">Quellenart und Ort pro Abschnitt</span><span class="chip">Foto-Server (Nginx)</span><span class="chip">OpenAI gpt-4o-mini</span><span class="chip">BM25 (lokal)</span><span class="chip plan">Automatisierte OCR-Pipeline</span></div>
+            <div class="layer-name">Speicher<small>Index und Bestand</small></div>
+            <div class="chips"><span class="chip">Qdrant</span><span class="chip">Katalog der Schriften</span><span class="chip">Gemeinde pro Abschnitt</span><span class="chip">Foto-Server</span><span class="chip plan">Texterkennung (OCR) für neue Scans</span></div>
           </div>
         </div>
         <div class="arch-side">
-          <div class="side-box hitl">
+          <div class="side-box">
             <h3>Qualität und Evals</h3>
-            <div class="chips"><span class="chip gov">99 Testfälle in vier Suiten</span><span class="chip gov">98.7&nbsp;% Trefferquote bei Namen</span><span class="chip gov">5 von 5 Fragen ohne Beleg erkannt</span><span class="chip gov">Regressionstests vor jeder Änderung</span></div>
+            <div class="chips"><span class="chip gov">Rund 100 Testfälle in vier Suiten</span><span class="chip gov">Regressionstests vor jeder Änderung</span><span class="chip gov">Gitleaks vor jeder Veröffentlichung</span><span class="chip gov plan">Red Teaming vor Go-live</span></div>
           </div>
           <div class="side-box">
             <h3>Observability</h3>
-            <div class="chips"><span class="chip">Pseudonymes SQLite-Protokoll</span><span class="chip">Latenz- und Treffermessung</span><span class="chip">Nutzer-Feedback im Chat</span><span class="chip plan">Tracing mit Langfuse</span><span class="chip">Automatische Löschung nach 90 Tagen</span><span class="chip plan">Datenschutz-Bildbereinigung</span></div>
+            <div class="chips"><span class="chip">Antwortzeit und Treffer</span><span class="chip">Feedback im Chat</span><span class="chip gov">Pseudonymes Protokoll</span><span class="chip gov">Löschung nach 90 Tagen</span><span class="chip plan">Tracing mit Langfuse</span></div>
           </div>
         </div>
       </div>
-      <div class="legend"><span class="chip">in Betrieb</span><span class="chip plan">geplant</span><span class="chip gov">Governance und Schutz</span></div>
-      <ol class="layers-text">
-        <li><strong>Benutzeroberflächen:</strong> Web-Chat (Streamlit) und Telegram-Bot. Davor steht Traefik als Reverse Proxy: Er nimmt alle Anfragen von aussen entgegen, leitet sie an den richtigen Dienst weiter und verschlüsselt die Verbindung (TLS mit Zertifikaten von Let's Encrypt).</li>
-        <li><strong>Schutzschicht:</strong> Programmierschnittstelle und Datenbank sind von aussen nicht erreichbar. Ein Rate Limiter zählt die Anfragen pro Stunde in einem gleitenden Zeitfenster und bremst bei mehr als 60. Der Telegram-Zugang prüft bei jeder Nachricht ein geheimes Token, damit nur Telegram selbst den Server aufrufen kann.</li>
-        <li><strong>Planung und Register:</strong> Der Planer ist der Intent Router des Systems. Ein einziger Modellaufruf erkennt Absicht, Gegenstand und Ort und löst Rückbezüge wie «davon» oder «sie» aus dem Gesprächsverlauf auf (Pronomenauflösung). Das Namensregister mit 8'331 Einträgen liegt im Arbeitsspeicher und gleicht Namen unscharf ab (Fuzzy Matching), sodass ein doppelter Buchstabe oder ein fehlendes «h» trotzdem zum richtigen Hof führt.</li>
-        <li><strong>Suche und Prüfung:</strong> Die hybride Suche findet Kandidaten über Bedeutung und Stichwörter. Ein Sprachmodell bewertet jeden Kandidaten (Reranking). Danach entscheidet die Relevanzschwelle, im Fachjargon das «Gate», ob überhaupt eine Antwort entsteht: Erreicht keine Stelle die Schwelle, sagt das System ehrlich «keine Angaben».</li>
-        <li><strong>Antwort und Zitate:</strong> Das Modell formuliert die Antwort nur aus den geprüften Stellen und setzt Marker. Der Code ersetzt die Marker durch die Quellenzeile mit Heft und Seite und weist auf passende Fotos hin, wenn es welche gibt.</li>
-        <li><strong>Speicher und Modelle:</strong> Qdrant speichert alle Textabschnitte und Fotoeinträge samt Vektoren und Metadaten. Ein von Hand geprüfter Katalog der Schriften liefert Titel, Heft und Jahr für die Quellenzeile. Die Fotos liefert ein eigener Bildserver aus.</li>
-      </ol>
-      <div class="stack">
-        <div class="card"><dl>
-          <dt>Orchestrierung</dt><dd>Eigener Python-Service (FastAPI, AsyncIO) ohne Agenten-Framework. Antworten des Modells werden mit Pydantic gegen ein festes Schema geprüft (Structured Outputs)</dd>
-          <dt>Sprachmodell</dt><dd>OpenAI gpt-4o-mini für Intent Router, Reranking und quellenbasierte Antworten</dd>
-          <dt>Embeddings</dt><dd>OpenAI text-embedding-3-small wandelt jeden Textabschnitt und jede Frage in einen Zahlenvektor um, der die Bedeutung abbildet. Dazu kommt BM25 (FastEmbed), das lokal auf dem Server läuft und Stichwörter gewichtet</dd>
-          <dt>Namensregister</dt><dd>Liste aller Personen, Gebäude und Adressen im Arbeitsspeicher, unscharfer Abgleich mit der Bibliothek RapidFuzz und festen Regeln für Schreibweisen</dd>
-          <dt>Benutzeroberflächen</dt><dd>Streamlit (Web-Chat) und Telegram Bot API über einen abgesicherten HTTPS-Webhook</dd>
-        </dl></div>
-        <div class="card"><dl>
-          <dt>Vektordatenbank</dt><dd>Qdrant (v1.16.1, selbst betrieben in Docker), hybride Abfrage über Reciprocal Rank Fusion</dd>
-          <dt>Katalog und Protokoll</dt><dd>Geprüfter Katalog aller Schriften als Grundlage der Quellenzeile. Betriebsprotokoll in einer SQLite-Datenbank auf dem Server</dd>
-          <dt>Plattform und Netz</dt><dd>Linux-VPS (Ubuntu 24.04), Docker Compose, Traefik Reverse Proxy (Let's Encrypt), Nginx für die Fotos</dd>
-          <dt>Qualität und Release</dt><dd>Eigenes Evaluations-Framework (99 Testfälle in 4 Suiten) und mehrstufige Prüfung vor jeder Veröffentlichung, unter anderem mit Gitleaks gegen versehentlich veröffentlichte Schlüssel</dd>
-          <dt>Entwicklung</dt><dd>Claude Code in VS Code, Google Antigravity, Git und GitHub</dd>
-        </dl></div>
-      </div>
-      <p class="facts-line">Betrieb auf eigenem virtuellem Server in Europa mit interner Container-Netztrennung und ohne offene Datenbank-Ports. Nur das Sprachmodell und das Embedding-Modell laufen über die API von OpenAI: Für das Einbetten werden die Textabschnitte beim Einlesen und jede Frage zur Laufzeit dorthin geschickt.</p>
+      <div class="legend"><span class="chip">Funktion</span><span class="chip gov">Governance und Schutz</span><span class="chip plan">gestrichelt: geplant</span></div>
+
+      <h3 class="stack-title">Tech-Stack</h3>
+      <dl class="stack">
+        <div><dt>Sprachmodell</dt><dd>OpenAI gpt-4o-mini für Intent Router, Reranking und Antworten</dd></div>
+        <div><dt>Embeddings</dt><dd>OpenAI text-embedding-3-small, dazu BM25 lokal auf dem Server (FastEmbed)</dd></div>
+        <div><dt>Orchestrierung</dt><dd>Eigener Python-Service mit FastAPI und Pydantic, bewusst ohne Framework wie LangChain oder LlamaIndex, damit jeder Schritt einzeln messbar und erklärbar bleibt</dd></div>
+        <div><dt>Vektordatenbank</dt><dd>Qdrant, selbst betrieben in Docker, hybride Abfrage mit Reciprocal Rank Fusion</dd></div>
+        <div><dt>Namensregister</dt><dd>Im Arbeitsspeicher, mit RapidFuzz, einer Bibliothek für unscharfen Textvergleich: Sie erkennt einen Namen auch mit Tippfehler, etwa mit doppeltem oder fehlendem Buchstaben</dd></div>
+        <div><dt>Oberflächen</dt><dd>Streamlit für den Web-Chat, Telegram Bot API über einen abgesicherten Webhook</dd></div>
+        <div><dt>Observability</dt><dd>Eigenes Protokoll in SQLite, pseudonym, Fragetexte nach 90 Tagen gelöscht</dd></div>
+        <div><dt>Netz und Sicherheit</dt><dd>Traefik als Reverse Proxy mit Let's Encrypt, interne Docker-Netztrennung, Wartung per SSH-Tunnel</dd></div>
+        <div><dt>Plattform</dt><dd>Virtueller Server (VPS) bei Hostinger in Europa: 2 vCPU (AMD EPYC), 8 GB Arbeitsspeicher, 100 GB Speicher, Ubuntu 24.04, Docker Compose, Nginx für die Fotos</dd></div>
+        <div><dt>Entwicklung</dt><dd>Claude Code und Claude Cowork mit Claude Opus 5.5, Google Antigravity mit Gemini, VS Code, Git und GitHub</dd></div>
+      </dl>
     </section>
 
-    <section id="projekte">
-      <h2>Weitere Projekte</h2>
-      <p class="section-lead">Mein zweites Projekt, nach demselben Muster dokumentiert.</p>
-      <div class="grid two">
-        <a class="card project" href="https://lab.bh-automation.cloud/" target="_blank" rel="noopener">
-          <span class="tag">KI-Agenten</span>
-          <h3>Enterprise AI Lab</h3>
-          <p>Ein KI-Agent arbeitet in einer fiktiven Schweizer Firma mit: Offerten, Rechnungen, Monatsbericht, Posteingang. Mit Guardrails, Human-in-the-Loop und Messung gegen Sollwerte.</p>
-          <span class="more">lab.bh-automation.cloud →</span>
-        </a>
+    <section id="ueber-mich">
+      <h2>Über mich</h2>
+      <div class="about">
+        <div>
+          <p>Ich bin Beat Hutter aus dem Raum Zürich, mein Schwerpunkt sind Automation und KI. Rund zwanzig Jahre lang habe ich in Grossbanken gearbeitet, bei Credit Suisse und UBS: zu Beginn als Financial Controller in Planung und Management Reporting auf Gruppenstufe, danach als Business Analyst und Product Owner für grosse, unternehmenskritische Planungs- und Reportingsysteme der Finanzabteilung.</p>
+          <p>Dabei habe ich den ganzen Lebenszyklus von Software begleitet: von der Strategie und der Auswahl der Anwendungsfälle über Prototyp, Design, Entwicklung und Test bis zur Einführung und zum Betrieb, für Aufbau (Change) ebenso wie für Betrieb (Run), nicht als Entwickler, sondern als Business Analyst und Requirements Engineer, als Brücke zwischen Fachbereich und Entwicklung.</p>
+          <p>Seit 2024 beschäftige ich mich intensiv mit KI und Automation, auch mit Low- und No-Code-Werkzeugen, und habe mich in KI-Strategie, im Bau von Agenten und in AI Governance (AIGP) weitergebildet. In diesem Projekt kommt zusammen, was ich in meiner beruflichen Laufbahn und in der Arbeit mit KI gelernt habe: systematisches Testen und Kontrollieren, wie ich es aus Grossbanken kenne, verbunden mit den Möglichkeiten der generativen KI.</p>
+          <p>Den Anstoss gab mein Vater. Er betreut im Dorfmuseum die Datenbank, verfasst Schriften für den Verein und hat den grössten Teil des Fotoarchivs geordnet. Das Projekt treiben wir gemeinsam voran.</p>
+          <h3>Meine Arbeitsweise</h3>
+          <p>Richtung, Entscheide und Tests liegen bei mir. Vor jedem Baustein kläre ich, ob ein Schritt deterministisch gelöst werden kann oder ein Sprachmodell braucht. Grundsatzfragen werden vorher entschieden und mit Begründung festgehalten. Strategie und Konzept entstehen in Claude Cowork, Code und Tests mit Claude Code, beide mit Claude Opus 5.5. Teils arbeite ich auch mit Google Antigravity und den jeweils neuesten Gemini-Modellen, derzeit Neon und Carbon.</p>
+          <p>Das Projekt ist in Etappen gewachsen: Datenbank und Einlesen, Suche und Sprachmodell, Web-Chat und Telegram, mehrere Runden zur Suchqualität, Schutz der Schnittstellen und zuletzt die Originalfotos aus der Museumsdatenbank. Jede Etappe hatte ein Ziel und eine Abnahme. Als Nächstes folgen die Klärung der Rechte und Tests mit Personen aus Verein und Dorf. Auf GitHub stehen Dokumentation, Architektur und Messwerte, der Code folgt schrittweise mit einem erfundenen Demo-Datensatz.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://www.linkedin.com/in/beat-hutter-2687414b/" target="_blank" rel="noopener"><svg class="in" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>Profil auf LinkedIn</a>
+          </div>
+        </div>
+        <div class="about-side">
+          <div class="card facts">
+            <h3>Zeit und Kosten des Projekts</h3>
+            <dl>
+              <dt>Aufwand</dt><dd>Über 120 Stunden seit Sommer 2026</dd>
+              <dt>Modellkosten</dt><dd>gpt-4o-mini von OpenAI, abgerechnet nach Verbrauch</dd>
+              <dt>Lizenzkosten</dt><dd>Keine (Open Source: Qdrant, FastAPI, Streamlit)</dd>
+              <dt>Betrieb</dt><dd>Eigener Linux-Server in Europa</dd>
+              <dt>Nicht eingerechnet</dt><dd>Abos für Claude (Code und Cowork) und Google (Antigravity), je 20 Dollar pro Monat</dd>
+            </dl>
+          </div>
+          <a class="card project" id="projekte" href="https://lab.bh-automation.cloud/" target="_blank" rel="noopener">
+            <span class="project-kicker">Weiteres Projekt</span>
+            <h3>Enterprise AI Lab</h3>
+            <p>Ein KI-Agent arbeitet in einer fiktiven Schweizer Firma mit: Offerten, Rechnungen, Monatsbericht, Posteingang. Mit Guardrails, Human-in-the-Loop und Messung gegen Sollwerte.</p>
+            <span class="more">lab.bh-automation.cloud →</span>
+          </a>
+        </div>
       </div>
-    </section>
-
-    <section id="ueber-diese-seite" class="page-note">
-      <p><strong>Über diese Seite:</strong> Diese Seite ist eine Projektpräsentation. Sie zeigt Ziel, Aufbau, Vorgehen und Messwerte von Museum-RAG. Alle Angaben gelten per 01.12.2026, das Projekt wird weiterentwickelt. Die Seite enthält keine Texte, Fotos oder Daten aus dem Museumsbestand und setzt keine Cookies. Einzelheiten in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
     </section>
   </div>
 </main>

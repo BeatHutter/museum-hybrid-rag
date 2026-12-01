@@ -6,6 +6,7 @@ Alle wesentlichen Änderungen an diesem Repository. Das Format folgt [Keep a Cha
 
 ### Geändert
 
+- Projektseite DE und EN neu gestaltet im gemeinsamen Auftritt mit der Lab-Seite (01.12.2026): Schrift IBM Plex Sans vom eigenen Server, sieben Abschnitte statt zwölf, neuer Abschnitt mit Screenshots aus Web-Chat und Telegram, ausführlicher Ablauf einer Suche, Einordnung der Messwerte, neun Grundsätze zu Sicherheit und Governance (neu: Themengrenze und Red Teaming vor dem Public Go-live), Tech-Stack als Liste. Datenschutzerklärung zu den Screenshots ergänzt.
 - Originalfotos aus der Museumsdatenbank (30.11.2026): 1'557 der 1'786 Fotoeinträge zeigen jetzt das Originalfoto (vorher 492), die übrigen einen Platzhalter mit Titel und Beschreibung. Die Fotosuche wurde danach erneut gemessen, die Werte sind unverändert (100 % unter den ersten 10, 95.0 % unter den ersten 5, 2 von 2 Suchen ohne Treffer korrekt). Projektseite DE und EN entsprechend nachgeführt, Stand 01.12.2026.
 - Projektseite, Datenschutzerklärung, README und Dokumentation: KI-Hinweis im Chat und Löschung der Fragetexte nach 90 Tagen sind umgesetzt (vorher als geplant beschrieben).
 - Fotosuche repariert (19.11.2026): 100 % richtige Bilder unter den ersten 10, 95.0 % unter den ersten 5, 2 von 2 Suchen ohne Treffer korrekt (vorher 85.8 %, 86.7 %, 1 von 2). Bei einer Gebäudeanfrage wurde die Soll-Liste von 22 auf 9 Bilder korrigiert, weil 13 Bilder das Gebäude nicht zeigen; mit der alten Liste lägen die Werte bei 99.2 % und 95.0 %. Details in `documentation/evaluation.md`.

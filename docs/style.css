@@ -41,6 +41,16 @@
   --shadow: 0 1px 2px rgba(34, 37, 42, .05), 0 6px 20px rgba(34, 37, 42, .05);
   --shadow-hover: 0 2px 4px rgba(158, 27, 34, .06), 0 10px 28px rgba(158, 27, 34, .10);
   color-scheme: light;
+  /* Textblöcke laufen so breit wie Tabellen und Kacheln: ein gemeinsamer rechter Rand */
+  --measure: none;
+}
+
+/* Eigene Schrift: IBM Plex Sans (OFL), auf dem eigenen Server, kein Abruf bei Google.
+   Der Pfad gilt relativ zu dieser CSS-Datei, darum funktioniert er auch für die Seiten unter en/. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("assets/fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700; font-style: normal; font-display: swap;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -49,10 +59,15 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 17px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-kerning: normal;
 }
-a { color: var(--accent); text-underline-offset: 2px; }
+button { font-family: inherit; }
+a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
+/* Browser-Details: Markierung und Fokusrahmen in den Farben der Seite */
+::selection { background: var(--red-200); color: var(--red-900); }
+:focus-visible { outline: 2px solid var(--red-600); outline-offset: 3px; border-radius: 4px; }
 img { max-width: 100%; height: auto; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 760px) { .wrap { padding: 0 32px; } }
@@ -82,12 +97,15 @@ nav.top-nav a:hover, nav.top-nav a[aria-current="page"] { color: var(--red-800);
 
 /* ---------- Einstieg (Hero) ---------- */
 /* Masse wie beim Enterprise AI Lab, damit beide Seiten aus einem Guss wirken */
-.hero { padding: 36px 0 40px; }
+.hero { padding: 36px 0 0; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: center; }
 .hero-text { position: relative; z-index: 1; }
-.eyebrow { color: var(--red-800); font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
-h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.022em; margin: 0 0 18px; font-weight: 800; max-width: 22ch; }
-.subline { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.4; font-weight: 600; color: var(--red-800); max-width: 48ch; margin: -6px 0 18px; }
+/* Statuszeile über dem Titel: leise, ohne Grossbuchstaben, mit grünem Punkt («in Betrieb») */
+.eyebrow { color: var(--muted); font-weight: 400; font-size: 14.5px; margin: 0 0 14px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green-600); flex: none; margin-top: .52em; }
+/* Plex wirkt schon bei 500 kräftig: Titel 700, Unterzeile 400 */
+h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.022em; margin: 0 0 18px; font-weight: 700; max-width: 22ch; text-wrap: balance; }
+.subline { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; font-weight: 400; color: var(--red-900); max-width: 46ch; margin: -6px 0 20px; }
 .lead { font-size: clamp(17px, 1.5vw, 18.5px); color: #3d454b; max-width: 54ch; margin: 0 0 14px; }
 .hero-text .lead:last-of-type { margin-bottom: 24px; }
 .hero-art { margin: 0 -24px 0 -40px; position: relative; }
@@ -115,125 +133,101 @@ h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.02
 .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
 .btn .in { color: var(--red-800); }
 
-/* Hinweis-Kasten mit warmem Goldgelb-Akzent */
+/* Hinweis-Kasten: warmes Goldgelb, voller feiner Rahmen, kein Seitenbalken */
 .notice {
   margin: 20px 0 0; padding: 14px 18px; border-radius: 12px; font-size: 15px;
-  background: var(--gold-50); border: 1px solid var(--gold-200); border-left: 3px solid var(--gold-500);
+  background: var(--gold-50); border: 1px solid var(--gold-200);
 }
 
 /* Kennzahlen unter dem Einstieg */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 28px; }
 .kpi { border-left: 2px solid var(--green-600); padding: 2px 0 2px 18px; }
-.kpi strong { display: block; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; color: var(--red-800); font-weight: 800; }
+.kpi strong { display: block; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; color: var(--red-800); font-weight: 700; }
 .kpi span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 4px; }
 .kpis + .notice { margin-top: 28px; }
 
-/* Vier Säulen unter dem Einstieg (nur noch auf der englischen Seite in Gebrauch) */
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 52px; }
-.pillar { border-left: 2px solid var(--green-600); padding: 2px 0 2px 18px; }
-.pillar svg { width: 26px; height: 26px; color: var(--red-800); display: block; margin-bottom: 10px; }
-.pillar strong { display: block; font-size: 17px; letter-spacing: -.005em; }
-.pillar span { color: var(--muted); font-size: 15px; }
-
-/* Fussnote zum Stand der Angaben */
-.asof { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
-.facts .asof { margin-top: 14px; }
-
 /* ---------- Abschnitte ---------- */
-section { padding: 48px 0; }
-section + section { border-top: 1px solid var(--border); }
-h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.015em; margin: 0 0 8px; }
-.section-lead { color: var(--muted); margin: 0 0 26px; }
+/* Trennlinie zwischen Abschnitten: durchgehend, 1 px, mittleres Wappenrot; Einstieg ohne Abstand unten */
+section { padding: 56px 0 0; }
+section + section { border-top: 1px solid var(--red-400); margin-top: 40px; }
+h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.015em; margin: 0 0 10px; text-wrap: balance; }
+.section-lead { color: var(--muted); margin: 0 0 30px; max-width: var(--measure); }
 h3 { font-size: 18px; margin: 0 0 6px; }
+[id] { scroll-margin-top: 16px; }
 
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.grid.two { grid-template-columns: repeat(2, 1fr); }
+/* Karten ohne Hover-Effekt, weil man sie nicht anklicken kann (Ausnahme: Projektkarte) */
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-  padding: 22px; box-shadow: var(--shadow); transition: box-shadow .25s ease, border-color .25s ease;
+  padding: 22px; box-shadow: var(--shadow);
 }
-.card:hover { box-shadow: var(--shadow-hover); border-color: var(--red-200); }
 .card p { margin: 0; color: var(--muted); font-size: 16px; }
-.tag {
-  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-  color: var(--green-800); background: var(--green-100); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px;
-}
-
-.principles { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: p; }
-.principles li {
-  counter-increment: p; display: grid; grid-template-columns: 38px 1fr; gap: 16px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
-}
-.principles li::before {
-  content: counter(p); width: 38px; height: 38px; border-radius: 50%;
-  background: var(--red-100); color: var(--red-800); font-weight: 700; display: grid; place-items: center;
-}
-.principles p { margin: 0; color: var(--muted); font-size: 16px; }
 .small { font-size: 14px; color: var(--muted); }
 
+/* Einheitlicher Nummernkreis für Ablauf und Grundsätze: hell getönt, dunkle Zahl */
+.principles > li::before, .steps li::before {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--red-100); color: var(--red-800); font-weight: 700; font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grundsätze: ruhige Liste mit feinen Trennlinien statt Karten */
+.principles { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+.principles > li {
+  counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 20px;
+  padding: 17px 0; border-bottom: 1px solid var(--border);
+}
+.principles > li:first-child { padding-top: 0; }
+.principles > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.principles > li::before { content: counter(p); }
+.principles h3 { margin-top: 5px; }
+.principles p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* ---------- Chat im Test: Text links, Bildschirmfotos rechts. Auf dem Handy zuerst der Text ---------- */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 32px; align-items: start; }
+.demo-text p { margin: 0 0 18px; }
+.demo-text .small { margin: 16px 0 0; }
+/* Browser und Telefon gleich hoch: Spalten im Verhältnis der Bildformate (Web 832 x 1175, Telefon 720 x 1392) */
+.shots { margin: 0; }
+.shots-row { display: grid; grid-template-columns: .7081fr .5172fr; gap: 16px; align-items: start; }
+.shot { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); transition: box-shadow .2s ease; }
+/* anklickbar (Vergrössern), darum mit Hover */
+.shot:hover { box-shadow: var(--shadow-hover); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot-phone { border-radius: 18px; }
+.shot-label { position: absolute; left: 10px; bottom: 10px; background: rgba(122, 18, 24, .88); color: #fff; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.shots figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.55; max-width: var(--measure); }
+
 /* ---------- Fall von A bis Z ---------- */
-.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: s; }
+/* Ablauf als Zeitleiste: Kreise auf einer durchgehenden feinen Linie, ohne Boxen */
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; max-width: var(--measure); }
 .steps li {
-  counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 16px; align-items: start;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px;
+  counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 20px; align-items: start;
+  position: relative; padding: 0 0 22px;
 }
-.steps li::before {
-  content: counter(s); width: 34px; height: 34px; border-radius: 50%;
-  background: var(--green-800); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px;
+.steps li::before { content: counter(s); position: relative; z-index: 1; }
+.steps li:not(:last-child)::after {
+  content: ""; position: absolute; left: 16px; top: 38px; bottom: 4px; width: 2px; background: var(--red-200);
 }
-.steps p { margin: 0; color: var(--muted); font-size: 16px; }
+.steps p { margin: 5px 0 0; color: var(--muted); font-size: 16px; }
 .steps strong { color: var(--fg); }
-.facts-line { margin: 18px 0 0; color: var(--muted); font-size: 16px; }
+/* Kleines Beispiel in einem Ablaufschritt: was das Sprachmodell aus der Frage macht */
+.steps li > .example { grid-column: 2; }
+.example { margin: 10px 0 2px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 14.5px; line-height: 1.6; color: var(--fg); }
+.example-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
 
 /* ---------- Ergebnisse ---------- */
 .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
 table.results { width: 100%; border-collapse: collapse; font-size: 15.5px; }
 .results th, .results td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-.results thead th { background: var(--green-50); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--green-800); }
+.results thead th { background: var(--green-50); font-size: 14px; font-weight: 600; color: var(--green-800); }
 .results tbody tr:last-child td { border-bottom: 0; }
-.results td:first-child { font-weight: 600; width: 18%; }
-.results td:nth-child(2) { width: 42%; }
-.results td:nth-child(3) { width: 22%; }
 .results td { color: var(--muted); }
-.results td:first-child, .results td.cost { color: var(--fg); }
-.results td.cost { width: 18%; font-weight: 600; white-space: nowrap; }
-.cost-cards { margin-top: 22px; }
-.below-table { margin: 16px 0 0; color: var(--muted); font-size: 16px; }
-
-/* ---------- Gelernt ---------- */
-.lessons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.lessons li { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red-400); border-radius: 12px; padding: 16px 20px; }
-.lessons strong { display: block; margin-bottom: 4px; }
-.lessons span { color: var(--muted); font-size: 16px; }
-
-/* ---------- Über mich ---------- */
-.about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-.about p { margin: 0 0 14px; }
-.about h3 { margin-top: 26px; }
-.facts dl { margin: 0; }
-.facts dt { font-weight: 600; margin-top: 12px; }
-.facts dt:first-child { margin-top: 0; }
-.facts dd { margin: 2px 0 0; color: var(--muted); font-size: 15.5px; }
-.facts h3 { margin: 0 0 12px; }
-
-/* Erklärung der Schichten unter dem Architekturbild */
-.layers-text { margin: 22px 0 28px; padding-left: 22px; color: var(--muted); font-size: 16px; }
-.layers-text li { margin: 6px 0; }
-.layers-text li::marker { color: var(--green-600); font-weight: 700; }
-.layers-text strong { color: var(--fg); }
-section[id] { scroll-margin-top: 12px; }
-
-/* Zwischentitel innerhalb eines Abschnitts */
-h3.sub { font-size: 20px; margin: 30px 0 14px; }
-
-/* Hinweis «Über diese Seite» am Seitenende */
-.page-note { padding: 28px 0; }
-.page-note p { margin: 0; color: var(--muted); font-size: 15px; }
-
-/* ---------- Weitere Projekte ---------- */
-a.card.project { display: block; color: var(--fg); text-decoration: none; }
-a.card.project .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15.5px; color: var(--red-800); }
-a.card.project:hover .more { text-decoration: underline; }
+.results td:first-child { width: 52%; }
+.results td:first-child strong { display: block; color: var(--fg); font-weight: 600; }
+.results td:first-child span { display: block; font-size: 14.5px; line-height: 1.5; margin-top: 2px; }
+.results td:nth-child(2) { width: 28%; }
+.results td.cost { color: var(--fg); width: 20%; font-weight: 600; white-space: nowrap; }
+.below-table { margin: 22px 0 0; color: var(--muted); max-width: var(--measure); }
 
 /* ---------- Architekturbild (HTML statt Grafik: passt sich jeder Breite an) ---------- */
 .arch { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; }
@@ -242,7 +236,6 @@ a.card.project:hover .more { text-decoration: underline; }
   display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: center;
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px;
 }
-.layer.gov { border: 1.5px solid var(--red-400); background: linear-gradient(0deg, var(--red-50), var(--surface)); }
 .layer-name { font-weight: 700; font-size: 15px; line-height: 1.3; }
 .layer-name small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -251,47 +244,44 @@ a.card.project:hover .more { text-decoration: underline; }
   color: var(--fg); background: var(--green-50); white-space: nowrap;
 }
 .chip.plan { border: 1px dashed #9aa29f; background: transparent; color: var(--muted); }
+/* Governance: gleich laut wie die übrigen Chips, nur anders gefärbt */
 .chip.gov { border-color: var(--red-400); background: var(--red-100); color: var(--red-900); }
-.arrow { text-align: center; color: var(--green-600); font-size: 13px; line-height: 1; }
+/* Farbe zeigt die Rolle (Funktion oder Governance), die gestrichelte Linie den Status (geplant) */
+.chip.gov.plan { border: 1px dashed var(--red-400); background: transparent; color: var(--red-900); }
 .arch-side { display: grid; gap: 10px; align-content: start; }
 .side-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-.side-box.hitl { border: 1.5px solid var(--red-400); }
 .side-box h3 { font-size: 15px; margin: 0 0 8px; }
 .side-box .chips { gap: 6px; }
 .side-box .chip { font-size: 13px; white-space: normal; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 14px; color: var(--muted); align-items: center; }
 .legend .chip { font-size: 12px; }
 
-/* sehr sanftes Aufleuchten einzelner Knoten der Kontrollschicht */
-@media (prefers-reduced-motion: no-preference) {
-  .layer.gov .chip.gov { animation: node-glow 9s ease-in-out infinite; }
-  .layer.gov .chip.gov:nth-child(2) { animation-delay: 1.8s; }
-  .layer.gov .chip.gov:nth-child(3) { animation-delay: 3.6s; }
-  .layer.gov .chip.gov:nth-child(4) { animation-delay: 5.4s; }
-  @keyframes node-glow {
-    0%, 82%, 100% { box-shadow: 0 0 0 0 rgba(217, 155, 38, 0); }
-    90% { box-shadow: 0 0 0 4px rgba(217, 155, 38, .32); }
-  }
-}
+/* ---------- Tech-Stack: Begriff links, Inhalt rechts, zwei Spalten ---------- */
+.stack-title { margin: 40px 0 12px; font-size: 20px; }
+.stack { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.stack > div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+.stack dt { font-weight: 600; font-size: 15.5px; }
+.stack dd { margin: 0; color: var(--muted); font-size: 15.5px; }
 
-/* ---------- Roadmap ---------- */
-.roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.phase { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
-.phase.now { border: 2px solid var(--green-800); }
-.phase h3 { margin-bottom: 2px; }
-.phase .when { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-.phase ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-.phase li { margin: 6px 0; }
-.phase li::marker { color: var(--red-600); }
-.phase.now li::marker { color: var(--green-600); }
-.phase li strong { color: var(--fg); font-weight: 600; }
+/* ---------- Über mich ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.about p { margin: 0 0 14px; }
+.about h3 { margin: 24px 0 8px; }
+.about .actions { margin: 6px 0 0; }
+.about-side { display: grid; gap: 18px; }
+.facts dl { margin: 0; }
+.facts dt { font-weight: 600; margin-top: 12px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 2px 0 0; color: var(--muted); font-size: 15.5px; }
+.facts h3 { margin: 0 0 12px; }
 
-/* ---------- Stack ---------- */
-.stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-.stack dl { margin: 0; }
-.stack dt { font-weight: 600; margin-top: 12px; }
-.stack dt:first-child { margin-top: 0; }
-.stack dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+/* Karte «Weiteres Projekt»: anklickbar, darum mit Hover. Seitenneutral gebaut, passt auch auf die Lab-Seite */
+a.card.project { display: block; color: var(--fg); text-decoration: none; transition: box-shadow .2s ease, border-color .2s ease; }
+a.card.project:hover { box-shadow: var(--shadow-hover); border-color: var(--red-200); }
+a.card.project h3 { margin: 4px 0 6px; }
+.project-kicker { display: block; font-size: 14px; color: var(--muted); }
+a.card.project .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15.5px; color: var(--accent); }
+a.card.project:hover .more { text-decoration: underline; }
 
 /* ---------- Textseiten (Datenschutz) ---------- */
 .prose { padding: 48px 0 24px; max-width: 72ch; }
@@ -303,7 +293,7 @@ a.card.project:hover .more { text-decoration: underline; }
 .prose code { font-size: .92em; background: var(--gold-100); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 
 /* ---------- Fusszeile ---------- */
-footer.bottom { border-top: 1px solid var(--border); margin-top: 24px; padding: 28px 0 40px; font-size: 15px; color: var(--muted); background: var(--surface); }
+footer.bottom { border-top: 1px solid var(--border); margin-top: 56px; padding: 28px 0 40px; font-size: 15px; color: var(--muted); background: var(--surface); }
 footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
 footer.bottom nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 footer.bottom a { color: var(--muted); }
@@ -326,33 +316,34 @@ footer.bottom a:hover { color: var(--red-800); }
   .hero-art { order: 2; max-width: 720px; margin: 0 auto; width: 100%; }
   h1 { max-width: 16ch; }
   .arch { grid-template-columns: 1fr; }
-  .roadmap { grid-template-columns: repeat(2, 1fr); }
-  .pillars, .kpis { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+  .kpis { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+  .demo { grid-template-columns: 1fr; gap: 24px; }
+  .stack { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .grid, .grid.two { grid-template-columns: 1fr; }
-  .hero { padding: 40px 0 32px; }
-  nav.top-nav { gap: 14px; font-size: 15px; }
+  .hero { padding: 40px 0 0; }
+  section { padding-top: 48px; }
+  section + section { margin-top: 36px; }
   nav.top-nav .hide-sm { display: none; }
   .brand { font-size: 16px; gap: 8px; }
   nav.top-nav { gap: 12px; font-size: 14px; }
   .lang { padding: 3px 10px; }
   .brand img { width: 28px; height: 28px; }
   .brand::after { width: 40px; }
-  .pillars { margin-top: 36px; }
-  .lessons { grid-template-columns: 1fr; }
+  .shots-row { grid-template-columns: 1fr; }
+  .shot-phone { max-width: 260px; justify-self: center; }
   /* Tabelle wird zu Karten: jede Zelle mit ihrer Bezeichnung */
   .results thead { display: none; }
   .results, .results tbody, .results tr, .results td { display: block; width: 100%; }
   .results tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
   .results tbody tr:last-child { border-bottom: 0; }
   .results td { border: 0; padding: 4px 18px; }
-  .results td:first-child, .results td:nth-child(2), .results td:nth-child(3), .results td.cost { width: 100%; }
+  .results td:first-child, .results td:nth-child(2), .results td.cost { width: 100%; }
   .results td:first-child { font-size: 17px; }
-  .results td[data-label]:not(:first-child)::before {
-    content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: .05em;
-    text-transform: uppercase; color: var(--green-800); margin-top: 4px;
+  .results td[data-label]::before {
+    content: attr(data-label); display: block; font-size: 13.5px; font-weight: 600;
+    color: var(--green-800); margin-top: 4px;
   }
   .results td.cost { white-space: normal; }
 }
@@ -362,8 +353,8 @@ footer.bottom a:hover { color: var(--red-800); }
 }
 @media (max-width: 560px) {
   .layer { grid-template-columns: 1fr; gap: 8px; }
-  .roadmap, .stack, .pillars, .kpis { grid-template-columns: 1fr; }
-  .kpis { gap: 18px; }
+  .kpis { grid-template-columns: 1fr; gap: 18px; }
+  .stack > div { grid-template-columns: 1fr; gap: 2px; }
   .chip { white-space: normal; }
   .btn { width: 100%; justify-content: center; }
 }
