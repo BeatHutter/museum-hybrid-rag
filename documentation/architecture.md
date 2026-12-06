@@ -29,7 +29,7 @@ flowchart TD
         Catalog["Catalogue<br/>24 publications"]
         Search["Hybrid search<br/>dense + BM25 + RRF"]
         Rerank["LLM reranker<br/>relevance threshold"]
-        Answer["Answer<br/>gpt-4o-mini"]
+        Answer["Answer<br/>Gemini 3.1 Flash-Lite"]
         Sources["Source line<br/>from catalogue"]
         Gallery["Photo search<br/>no generative model"]
     end
@@ -112,7 +112,7 @@ Every request is logged with latency, hit count and optional rating. A report sh
 
 ## Technology
 
-Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini and text-embedding-3-small, FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. No LangChain or LlamaIndex; see [decisions.md](decisions.md).
+Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini and text-embedding-3-small, Google Gemini 3.1 Flash-Lite via OpenRouter (answers), FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. No LangChain or LlamaIndex; see [decisions.md](decisions.md).
 
 ---
 
@@ -145,7 +145,7 @@ flowchart TD
         Catalog["Katalog<br/>24 Schriften"]
         Search["Hybride Suche<br/>dicht + BM25 + RRF"]
         Rerank["LLM-Reranker<br/>Relevanzschwelle"]
-        Answer["Antwort<br/>gpt-4o-mini"]
+        Answer["Antwort<br/>Gemini 3.1 Flash-Lite"]
         Sources["Quellenzeile<br/>aus dem Katalog"]
         Gallery["Fotosuche<br/>ohne generatives Modell"]
     end
@@ -228,4 +228,4 @@ Jede Anfrage wird mit Antwortzeit, Trefferzahl und allfälliger Bewertung protok
 
 ## Technik
 
-Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini und text-embedding-3-small, FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. Kein LangChain oder LlamaIndex; siehe [decisions.md](decisions.md).
+Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini und text-embedding-3-small, Google Gemini 3.1 Flash-Lite über OpenRouter (Antworten), FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. Kein LangChain oder LlamaIndex; siehe [decisions.md](decisions.md).

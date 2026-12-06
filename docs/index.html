@@ -31,7 +31,7 @@
     <section class="hero" id="projekt">
       <div class="hero-grid">
       <div class="hero-text">
-      <p class="eyebrow">Projektpräsentation · MVP im Testbetrieb · Stand 01.12.2026</p>
+      <p class="eyebrow">Projektpräsentation · MVP im Testbetrieb · Stand 06.12.2026</p>
       <h1>Dorfgeschichte aus dem Archiv holen</h1>
       <p class="subline">Antworten generiert aus den Schriften und dem Bildarchiv des Museums, jede Antwort mit Quellennachweis.</p>
       <p class="lead">Viele Museen und Vereine besitzen einen grossen <strong>Schatz an Chroniken, Schriften und Fotos</strong>. Er liegt aber meist an schwer zugänglichen Orten, in Schachteln, Archivräumen oder verstreuten PDF-Dateien, und bekommt deshalb <strong>wenig Aufmerksamkeit</strong>, obwohl sich viele Menschen dafür interessieren würden.</p>
@@ -80,7 +80,7 @@
 
     <section id="beispiel">
       <h2>Der Ablauf einer Suche: die Frage nach der Mühle</h2>
-      <p class="section-lead">Hier steckt der Kern des Systems. An einer einzelnen Frage zeigt sich Schritt für Schritt, wann ein Sprachmodell aufgerufen wird, wann fester Programmcode entscheidet und wo das System bewusst anhält. Pro Frage gibt es bis zu drei Aufrufe an das Sprachmodell gpt-4o-mini von OpenAI, dazu einen an das Embedding-Modell. Jede Anfrage wird mit Antwortzeit, Zahl der Treffer und Bewertung protokolliert, ohne IP-Adressen und mit pseudonymer Sitzungskennung.</p>
+      <p class="section-lead">Hier steckt der Kern des Systems. An einer einzelnen Frage zeigt sich Schritt für Schritt, wann ein Sprachmodell aufgerufen wird, wann fester Programmcode entscheidet und wo das System bewusst anhält. Pro Frage gibt es bis zu drei Aufrufe an Sprachmodelle (gpt-4o-mini von OpenAI für Planung und Reranking, Gemini 3.1 Flash-Lite von Google für die Antwort), dazu einen an das Embedding-Modell. Jede Anfrage wird mit Antwortzeit, Zahl der Treffer und Bewertung protokolliert, ohne IP-Adressen und mit pseudonymer Sitzungskennung.</p>
       <ol class="steps">
         <li><p><strong>Die Frage kommt an.</strong> Im Web-Chat oder auf Telegram schreibt jemand: «Wer hat die Mühle betrieben?» Beide Oberflächen geben die Frage an dieselbe Programmierschnittstelle auf dem Server weiter, zusammen mit den letzten Nachrichten des Gesprächs.</p></li>
         <li><p><strong>Erster Modellaufruf: Die Frage wird verstanden (Intent Router).</strong> Das Sprachmodell liest Frage und Gesprächsverlauf und füllt ein festes Formular aus (Structured Outputs): Was will die Person wissen? Welche Namen, Gebäude und Orte kommen vor? Wie lautet die Frage, eigenständig und vollständig formuliert (Query Rewriting)? Das Formular kommt an den Programmcode zurück, der es prüft (Pydantic), bevor es weitergeht.</p>
@@ -122,7 +122,7 @@
       <ol class="principles">
         <li><div><h3>Deterministisch vor Sprachmodell</h3><p>Was feste Regeln zuverlässig erledigen, läuft ohne Sprachmodell: Namensabgleich, Fotosuche, Quellenzeile, Fragen zum Bestand und Begrüssungen. Das Modell kommt dort zum Einsatz, wo Sprache verstanden oder Relevanz abgewogen werden muss.</p></div></li>
         <li><div><h3>Keine Aussage ohne Beleg im Bestand</h3><p>Jede Antwort stützt sich auf gefundene Textstellen (Grounding). Erreichen diese die Relevanzschwelle nicht, bricht das System vor der Antwort ab und meldet, dass im Bestand keine Angaben vorliegen.</p></div></li>
-        <li><div><h3>Nur Fragen zum Dorf und zum Archiv</h3><p>Themenfremde Anfragen erkennt der Intent Router und beantwortet sie mit einem festen Text, ohne weiteren Modellaufruf. Antworten entstehen nur aus Stellen des eigenen Bestands, und das Sprachmodell von OpenAI bringt eigene Sicherheitsfilter mit. Für einen geschlossenen Testkreis genügt das. Vor dem Public Go-live kommt ein eigener Test mit gezielten Täuschungs- und Missbrauchsversuchen dazu (Red Teaming, Prompt Injection).</p></div></li>
+        <li><div><h3>Nur Fragen zum Dorf und zum Archiv</h3><p>Themenfremde Anfragen erkennt der Intent Router und beantwortet sie mit einem festen Text, ohne weiteren Modellaufruf. Antworten entstehen nur aus Stellen des eigenen Bestands, und die Sprachmodelle von OpenAI und Google bringen eigene Sicherheitsfilter mit. Für einen geschlossenen Testkreis genügt das. Vor dem Public Go-live kommt ein eigener Test mit gezielten Täuschungs- und Missbrauchsversuchen dazu (Red Teaming, Prompt Injection).</p></div></li>
         <li><div><h3>Code baut die Quellenangabe</h3><p>Das Sprachmodell setzt im Text nur Verweismarker. Die sichtbare Quellenzeile mit Titel, Heft und Seite erzeugt der Programmcode aus dem Katalog.</p></div></li>
         <li><div><h3>Rechte am Inhalt wahren</h3><p>Texte, Fotos und Bestandsdaten gehören dem Verein. Sie liegen nicht im öffentlichen Repository, auch die Testfragen nicht, weil sie Inhalte aus dem Archiv enthalten.</p></div></li>
         <li><div><h3>Public Go-live erst nach Klärung der Persönlichkeits- und Urheberrechte</h3><p>Wer in einem gedruckten Heft vorkommt, hat damit nicht einer digitalen Suche zugestimmt, die jeden Namen sofort findet. Bevor der Chat öffentlich wird, braucht es deshalb eine Rechteliste pro Schrift mit Zustimmung der Autoren oder ihrer Erben, eine Regel für Fotos lebender Personen und einen einfachen Weg für Widerspruch und Löschung. Für Vereinsmitglieder, die den Bestand ohnehin nutzen, kann der Chat früher öffnen, mit persönlichem Zugang und geprüfter Identität. Eine allgemeine Übersicht steht unter <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/legal-considerations.md#deutsche-fassung" target="_blank" rel="noopener">Rechtliche Punkte</a> auf GitHub.</p></div></li>
@@ -134,7 +134,7 @@
 
     <section id="technik">
       <h2>Architektur und Tech-Stack</h2>
-      <p class="section-lead">Eine Anfrage durchläuft sechs Schichten, von der Oberfläche bis zum Speicher. Nur das Sprachmodell und das Embedding-Modell laufen über die API von OpenAI, alles andere auf einem eigenen Server in Europa.</p>
+      <p class="section-lead">Eine Anfrage durchläuft sechs Schichten, von der Oberfläche bis zum Speicher. Nur die Sprachmodelle und das Embedding-Modell laufen über externe Programmierschnittstellen (OpenAI, Google über OpenRouter), alles andere auf einem eigenen Server in Europa.</p>
       <div class="arch">
         <div class="arch-stack">
           <div class="layer">
@@ -177,7 +177,7 @@
 
       <h3 class="stack-title">Tech-Stack</h3>
       <dl class="stack">
-        <div><dt>Sprachmodell</dt><dd>OpenAI gpt-4o-mini für Intent Router, Reranking und Antworten</dd></div>
+        <div><dt>Sprachmodell</dt><dd>OpenAI gpt-4o-mini für Intent Router und Reranking; Google Gemini 3.1 Flash-Lite über OpenRouter für die Antworten (Rückfall gpt-4o-mini)</dd></div>
         <div><dt>Embeddings</dt><dd>OpenAI text-embedding-3-small, dazu BM25 lokal auf dem Server (FastEmbed)</dd></div>
         <div><dt>Orchestrierung</dt><dd>Eigener Python-Service mit FastAPI und Pydantic, bewusst ohne Framework wie LangChain oder LlamaIndex, damit jeder Schritt einzeln messbar und erklärbar bleibt</dd></div>
         <div><dt>Vektordatenbank</dt><dd>Qdrant, selbst betrieben in Docker, hybride Abfrage mit Reciprocal Rank Fusion</dd></div>
@@ -210,7 +210,7 @@
             <h3>Zeit und Kosten des Projekts</h3>
             <dl>
               <dt>Aufwand</dt><dd>Über 120 Stunden seit Sommer 2026</dd>
-              <dt>Modellkosten</dt><dd>gpt-4o-mini von OpenAI, abgerechnet nach Verbrauch</dd>
+              <dt>Modellkosten</dt><dd>gpt-4o-mini von OpenAI und Gemini 3.1 Flash-Lite über OpenRouter, abgerechnet nach Verbrauch</dd>
               <dt>Lizenzkosten</dt><dd>Keine (Open Source: Qdrant, FastAPI, Streamlit)</dd>
               <dt>Betrieb</dt><dd>Eigener Linux-Server in Europa</dd>
               <dt>Nicht eingerechnet</dt><dd>Abos für Claude (Code und Cowork) und Google (Antigravity), je 20 Dollar pro Monat</dd>

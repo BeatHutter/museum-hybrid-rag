@@ -67,7 +67,7 @@ The first version is the state of 28 and 29 October 2026, measured with the same
 | Area | Used |
 | --- | --- |
 | Backend | Python 3.11, FastAPI, Pydantic, custom code without LangChain or LlamaIndex |
-| Language model | OpenAI gpt-4o-mini for planning, reranking and answers |
+| Language model | OpenAI gpt-4o-mini for planning and reranking; Google Gemini 3.1 Flash-Lite via OpenRouter for the answers (fallback gpt-4o-mini) |
 | Embeddings | OpenAI text-embedding-3-small (dense), FastEmbed BM25 for German (local) |
 | Vector database | Qdrant 1.16.1, self-hosted in Docker |
 | Name register | RapidFuzz |

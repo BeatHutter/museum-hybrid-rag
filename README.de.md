@@ -67,7 +67,7 @@ Erster Wurf ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset
 | Bereich | Eingesetzt |
 | --- | --- |
 | Backend | Python 3.11, FastAPI, Pydantic, eigener Code ohne LangChain oder LlamaIndex |
-| Sprachmodell | OpenAI gpt-4o-mini für Planung, Reranking und Antworten |
+| Sprachmodell | OpenAI gpt-4o-mini für Planung und Reranking; Google Gemini 3.1 Flash-Lite über OpenRouter für die Antworten (Rückfall gpt-4o-mini) |
 | Embeddings | OpenAI text-embedding-3-small (dicht), FastEmbed BM25 deutsch (lokal) |
 | Vektordatenbank | Qdrant 1.16.1, selbst betrieben in Docker |
 | Namensregister | RapidFuzz |
