@@ -31,7 +31,7 @@
     <section class="hero" id="project">
       <div class="hero-grid">
       <div class="hero-text">
-      <p class="eyebrow">Project presentation · MVP in test operation · As of 6 Dec 2026</p>
+      <p class="eyebrow">Project presentation · MVP in test operation · As of 15 Dec 2026</p>
       <h1>Bringing village history out of the archive</h1>
       <p class="subline">Answers generated from the museum's publications and photo archive, every answer with its sources.</p>
       <p class="lead">Many museums and local history societies own a rich <strong>treasure of chronicles, publications and photos</strong>. Yet it usually sits in places that are hard to reach, in boxes, archive rooms or scattered PDF files, and therefore gets <strong>little attention</strong>, even though many people would be interested in it.</p>
@@ -46,9 +46,9 @@
       </figure>
       </div>
       <div class="kpis">
-        <div class="kpi"><strong>24 publications</strong><span>on local history, searchable in more than 2,500 text passages</span></div>
+        <div class="kpi"><strong>88 publications</strong><span>on local history, searchable in more than 3,100 text passages</span></div>
         <div class="kpi"><strong>over 1,700 photos</strong><span>inventoried, from an archive of about 15 GB of original images</span></div>
-        <div class="kpi"><strong>over 8,000 names</strong><span>in the register: persons, buildings, addresses and field names</span></div>
+        <div class="kpi"><strong>over 9,700 names</strong><span>in the register: persons, buildings, addresses and field names</span></div>
         <div class="kpi"><strong>over 120 h</strong><span>of work since summer 2026</span></div>
       </div>
     </section>
@@ -80,7 +80,7 @@
 
     <section id="example">
       <h2>How a search works: the question about the mill</h2>
-      <p class="section-lead">This is the core of the system. A single question shows step by step when a language model is called, when fixed program code decides and where the system deliberately stops. Each question involves up to three calls to language models (gpt-4o-mini by OpenAI for planning and reranking, Gemini 3.1 Flash-Lite by Google for the answer), plus one to the embedding model. Every request is logged with response time, number of hits and rating, without IP addresses and with a pseudonymous session ID.</p>
+      <p class="section-lead">This is the core of the system. A single question shows step by step when a language model is called, when fixed program code decides and where the system deliberately stops. For a knowledge question, three models usually work one after the other: gpt-4o-mini by OpenAI plans, Rerank 5 Pro by Cohere scores the retrieved passages, and Gemini 3.1 Flash-Lite by Google writes the answer. The embedding model is called in addition. Every request is logged with response time, number of hits and rating, without IP addresses and with a pseudonymous session ID.</p>
       <ol class="steps">
         <li><p><strong>The question arrives.</strong> In the web chat or on Telegram, someone writes: «Who ran the mill?» Both interfaces pass the question to the same programming interface (API) on the server, together with the latest messages of the conversation.</p></li>
         <li><p><strong>First model call: the question is understood (intent router).</strong> The language model reads the question and the conversation history and fills in a fixed form (structured outputs): What does the person want to know? Which names, buildings and places appear? What is the question, phrased as a complete standalone question (query rewriting)? The form goes back to the program code, which validates it (Pydantic) before moving on.</p>
@@ -88,7 +88,7 @@
         <li><p><strong>Fixed code chooses the path.</strong> From here on, program code decides, not a language model: knowledge questions go to the text search, photo requests to the photo search, and both can run at the same time. Questions about the collection are answered from the catalogue, greetings and off-topic questions with a fixed text. If the form contains a name, the code matches it against the register and corrects typos.</p></li>
         <li><p><strong>The place is set (metadata filter).</strong> Among the publications is a large volume on the art monuments of the entire Dietikon district. It should be searchable, but must not bring mills from neighbouring municipalities into the answer. Every text passage in the database therefore carries an attribute with the municipality it refers to. The search admits all passages from the society's publications, but only those about Birmensdorf from the district volume. If someone explicitly asks about Dietikon, Dietikon applies.</p></li>
         <li><p><strong>Two searches in the vector database (hybrid search).</strong> The text passages are stored in Qdrant, a vector database on the project's own server. With the standalone search question, two searches run there at the same time. The <em>semantic search</em> compares meanings: the embedding model turns the question into a vector of numbers, and Qdrant looks for the passages with the most similar vectors. That way it finds the passage about «milling» even when the question asks about the «miller». The <em>keyword search</em> (BM25), by contrast, looks for the exact words and hits farm and family names that the semantic search blurs. A method called reciprocal rank fusion merges both rankings into one. For names and addresses the system additionally searches word for word, so that house number 2 does not hit number 20.</p></li>
-        <li><p><strong>Second model call: checking (reranking and relevance threshold).</strong> The best three dozen or so hits go once more to the same language model, this time with a different task: it rates every passage on a scale from 0 (does not fit) to 3 (answers the question directly), following the LLM-as-a-judge principle. If no passage clears the threshold, the system stops here and reports that the collection contains no information. No answer is generated that could be made up.</p></li>
+        <li><p><strong>Second model call: checking (reranking and relevance threshold).</strong> The best hits, up to 50, go to a model with a single task (cross-encoder): it reads the question together with each individual passage and returns a value between 0 (does not fit) and 1 (fits exactly). Fixed code then decides again. Weak passages are dropped, and if none clears the threshold, the system stops here and reports that the collection contains no information. No answer is generated that could be made up.</p></li>
         <li><p><strong>Third model call: answering with evidence (grounding).</strong> The language model receives only the checked passages and writes the answer from them. Wherever it uses a passage, it inserts a numbered marker. The program code replaces the markers with the source line, with title, issue and page from a verified catalogue, so the model cannot invent a page number. If the photo search finds matching pictures, a button to the gallery appears below the answer.</p></li>
         <li><p><strong>The follow-up question.</strong> The system keeps the latest messages of the conversation and sends them along with the next call. That is why it understands references such as «it», «she» or «there». After that, the photo search itself needs no generative language model: it searches names word for word in the picture descriptions and topics in hybrid mode as for the texts, that is with keyword search and the embedding model, and it distinguishes who is shown in a picture from who took it.</p>
           <div class="example"><span class="example-label">Simplified example</span>Follow-up question: «Are there photos of it?»<br>→ Intent: photo search · Subject: mill · Place: Birmensdorf<br>→ Standalone search question: «Are there photos of the mill in Birmensdorf?»</div></li>
@@ -100,20 +100,21 @@
       <p class="section-lead">Seven capabilities, measured against a fixed test set (ground truth) of about one hundred test cases in four suites. Every change is measured before it is adopted.</p>
       <div class="table-wrap">
         <table class="results">
-          <thead><tr><th scope="col">Capability</th><th scope="col">Metric</th><th scope="col">First prototype → today</th></tr></thead>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Metric</th><th scope="col">First prototype → MVP, 24 publications</th><th scope="col">Today, 88 publications</th></tr></thead>
           <tbody>
-            <tr><td><strong>Names and addresses</strong><span>Farmsteads, streets, families and house numbers are searched word for word; the register catches typos</span></td><td data-label="Metric">recall</td><td class="cost" data-label="First prototype → today">77.3&nbsp;% → 98.7&nbsp;%</td></tr>
-            <tr><td><strong>Topics</strong><span>Open questions, for example about the school or a trade, go through the hybrid search with reranking</span></td><td data-label="Metric">recall</td><td class="cost" data-label="First prototype → today">45.0&nbsp;% → 79.4&nbsp;%</td></tr>
-            <tr><td><strong>Questions without evidence</strong><span>If the collection contains nothing on a question, the system says so instead of generating an answer</span></td><td data-label="Metric">correctly answered with «no information»</td><td class="cost" data-label="First prototype → today">4 of 5 → 5 of 5</td></tr>
-            <tr><td><strong>Partial knowledge</strong><span>For questions with several parts, the system answers the documented part and names what information is missing</span></td><td data-label="Metric">gaps correctly named</td><td class="cost" data-label="First prototype → today">4 of 4</td></tr>
-            <tr><td><strong>Photo search</strong><span>Distinguishes people shown from photographers and filters by year, without a generative language model</span></td><td data-label="Metric">correct pictures among the top ten (recall@10)</td><td class="cost" data-label="First prototype → today">29.9&nbsp;% → 100.0&nbsp;%</td></tr>
-            <tr><td><strong>Recognising intent</strong><span>Knowledge question, photo search, question about the collection or greeting, in a single model call</span></td><td data-label="Metric">correctly recognised questions</td><td class="cost" data-label="First prototype → today">33 of 40 → 40 of 40</td></tr>
-            <tr><td><strong>Follow-up questions</strong><span>«When was it built?» or «Are there photos of it?» are resolved from the conversation history</span></td><td data-label="Metric">correctly understood conversation steps</td><td class="cost" data-label="First prototype → today">13 of 15 → 15 of 15</td></tr>
+            <tr><td><strong>Names and addresses</strong><span>Farmsteads, streets, families and house numbers are searched word for word; the register catches typos</span></td><td data-label="Metric">recall</td><td class="cost" data-label="First prototype → MVP, 24 publications">77.3&nbsp;% → 98.7&nbsp;%</td><td class="cost" data-label="Today, 88 publications">93.5&nbsp;%</td></tr>
+            <tr><td><strong>Topics</strong><span>Open questions, for example about the school or a trade, go through the hybrid search with reranking</span></td><td data-label="Metric">recall</td><td class="cost" data-label="First prototype → MVP, 24 publications">45.0&nbsp;% → 79.4&nbsp;%</td><td class="cost" data-label="Today, 88 publications">61.9&nbsp;%</td></tr>
+            <tr><td><strong>Questions without evidence</strong><span>If the collection contains nothing on a question, the system says so instead of generating an answer</span></td><td data-label="Metric">correctly answered with «no information»</td><td class="cost" data-label="First prototype → MVP, 24 publications">4 of 5 → 5 of 5</td><td class="cost" data-label="Today, 88 publications">9 of 9</td></tr>
+            <tr><td><strong>Partial knowledge</strong><span>For questions with several parts, the system answers the documented part and names what information is missing</span></td><td data-label="Metric">gaps correctly named</td><td class="cost" data-label="First prototype → MVP, 24 publications">4 of 4</td><td class="cost" data-label="Today, 88 publications">4 of 4</td></tr>
+            <tr><td><strong>Photo search</strong><span>Distinguishes people shown from photographers and filters by year, without a generative language model</span></td><td data-label="Metric">correct pictures among the top ten (recall@10)</td><td class="cost" data-label="First prototype → MVP, 24 publications">29.9&nbsp;% → 100.0&nbsp;%</td><td class="cost" data-label="Today, 88 publications">97.2&nbsp;%</td></tr>
+            <tr><td><strong>Recognising intent</strong><span>Knowledge question, photo search, question about the collection or greeting, in a single model call</span></td><td data-label="Metric">correctly recognised questions</td><td class="cost" data-label="First prototype → MVP, 24 publications">33 of 40 → 40 of 40</td><td class="cost" data-label="Today, 88 publications">40 of 40</td></tr>
+            <tr><td><strong>Follow-up questions</strong><span>«When was it built?» or «Are there photos of it?» are resolved from the conversation history</span></td><td data-label="Metric">correctly understood conversation steps</td><td class="cost" data-label="First prototype → MVP, 24 publications">13 of 15 → 15 of 15</td><td class="cost" data-label="Today, 88 publications">15 of 15</td></tr>
           </tbody>
         </table>
       </div>
       <p class="below-table">The first prototype is the state of late October 2026. The values apply to this test set: where it says 40 of 40, the system passes all questions formulated so far, not every conceivable question. This is the usual path for RAG systems. A test set first covers the typical cases and then grows with harder questions, edge cases and errors that testers report in operation. Every reported error becomes a new test case so that it does not come back. 100&nbsp;% is not the goal: each capability needs a sensible line for what is good enough, for example for topics, where relevant and merely related passages blend into each other. The test questions contain content from the archive and are therefore not published. The structure of the test set, the metrics and all intermediate steps are described in the <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/evaluation.md" target="_blank" rel="noopener">evaluation on GitHub</a>.</p>
-      <p class="below-table">All runs use gpt-4o-mini by OpenAI. One important finding: the larger gpt-4o brought no better hits, but costs about fifteen times as much per token. Cleaning the data during ingestion, on the other hand, helped a lot, for example repairing more than 5,000 words split by hyphenation.</p>
+      <p class="below-table"><strong>Why some values are lower today:</strong> in mid-December 2026 the collection grew from 24 to 88 publications, and the test set was revised, with new expected passages and four more questions without evidence. The two columns are therefore not directly comparable. For topics, recall only counts pages defined in advance; other suitable passages, which are more common in the larger collection, do not count. A second language model therefore also judged every passage returned, with a sample checked by hand: 75&nbsp;% fit the question, another 23&nbsp;% partly. In the photo search, one of twelve queries now finds only 6 of 9 expected pictures; this is unrelated to the new publications and still open.</p>
+      <p class="below-table">The runs up to the MVP use gpt-4o-mini by OpenAI. One important finding: the larger gpt-4o brought no better hits, but costs about fifteen times as much per token. Cleaning the data during ingestion, on the other hand, helped a lot, for example repairing more than 5,000 words split by hyphenation.</p>
     </section>
 
     <section id="principles">
@@ -134,7 +135,7 @@
 
     <section id="tech">
       <h2>Architecture and tech stack</h2>
-      <p class="section-lead">A request passes through six layers, from the interface to storage. Only the language models and the embedding model run via external APIs (OpenAI, Google via OpenRouter), everything else on the project's own server in Europe.</p>
+      <p class="section-lead">A request passes through six layers, from the interface to storage. Only the models run via external APIs (OpenAI directly, Google and Cohere via OpenRouter), everything else on the project's own server in Europe.</p>
       <div class="arch">
         <div class="arch-stack">
           <div class="layer">
@@ -151,7 +152,7 @@
           </div>
           <div class="layer">
             <div class="layer-name">Search and check<small>Retrieval</small></div>
-            <div class="chips"><span class="chip">Hybrid search (RRF)</span><span class="chip">Exact register search</span><span class="chip">LLM reranker</span><span class="chip gov">Relevance threshold</span><span class="chip plan">Local cross-encoder</span></div>
+            <div class="chips"><span class="chip">Hybrid search (RRF)</span><span class="chip">Exact register search</span><span class="chip">Reranker (cross-encoder)</span><span class="chip gov">Relevance threshold</span><span class="chip plan">Run the reranker locally</span></div>
           </div>
           <div class="layer">
             <div class="layer-name">Answer and citations<small>Synthesis and evidence</small></div>
@@ -159,7 +160,7 @@
           </div>
           <div class="layer">
             <div class="layer-name">Storage<small>Index and collection</small></div>
-            <div class="chips"><span class="chip">Qdrant</span><span class="chip">Catalogue of publications</span><span class="chip">Municipality per passage</span><span class="chip">Photo server</span><span class="chip plan">Text recognition (OCR) for new scans</span></div>
+            <div class="chips"><span class="chip">Qdrant</span><span class="chip">Catalogue of publications</span><span class="chip">Municipality per passage</span><span class="chip">Photo server</span><span class="chip">Text recognition (OCR) for scans</span></div>
           </div>
         </div>
         <div class="arch-side">
@@ -177,7 +178,8 @@
 
       <h3 class="stack-title">Tech stack</h3>
       <dl class="stack">
-        <div><dt>Language model</dt><dd>OpenAI gpt-4o-mini for intent router and reranking; Google Gemini 3.1 Flash-Lite via OpenRouter for the answers (fallback gpt-4o-mini)</dd></div>
+        <div><dt>Language model</dt><dd>OpenAI gpt-4o-mini for the intent router; Google Gemini 3.1 Flash-Lite via OpenRouter for the answers (fallback gpt-4o-mini)</dd></div>
+        <div><dt>Reranking</dt><dd>Cohere Rerank 5 Pro via OpenRouter; if the service is down, the order of the hybrid search applies</dd></div>
         <div><dt>Embeddings</dt><dd>OpenAI text-embedding-3-small, plus BM25 running locally on the server (FastEmbed)</dd></div>
         <div><dt>Orchestration</dt><dd>Own Python service with FastAPI and Pydantic, deliberately without a framework such as LangChain or LlamaIndex, so that every step stays measurable and explainable on its own</dd></div>
         <div><dt>Vector database</dt><dd>Qdrant, self-hosted in Docker, hybrid queries with reciprocal rank fusion</dd></div>

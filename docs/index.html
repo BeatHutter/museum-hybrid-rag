@@ -31,7 +31,7 @@
     <section class="hero" id="projekt">
       <div class="hero-grid">
       <div class="hero-text">
-      <p class="eyebrow">Projektpräsentation · MVP im Testbetrieb · Stand 06.12.2026</p>
+      <p class="eyebrow">Projektpräsentation · MVP im Testbetrieb · Stand 15.12.2026</p>
       <h1>Dorfgeschichte aus dem Archiv holen</h1>
       <p class="subline">Antworten generiert aus den Schriften und dem Bildarchiv des Museums, jede Antwort mit Quellennachweis.</p>
       <p class="lead">Viele Museen und Vereine besitzen einen grossen <strong>Schatz an Chroniken, Schriften und Fotos</strong>. Er liegt aber meist an schwer zugänglichen Orten, in Schachteln, Archivräumen oder verstreuten PDF-Dateien, und bekommt deshalb <strong>wenig Aufmerksamkeit</strong>, obwohl sich viele Menschen dafür interessieren würden.</p>
@@ -46,9 +46,9 @@
       </figure>
       </div>
       <div class="kpis">
-        <div class="kpi"><strong>24 Schriften</strong><span>zur Dorfgeschichte, in über 2'500 Textabschnitten durchsuchbar</span></div>
+        <div class="kpi"><strong>88 Schriften</strong><span>zur Dorfgeschichte, in über 3'100 Textabschnitten durchsuchbar</span></div>
         <div class="kpi"><strong>über 1'700 Fotos</strong><span>inventarisiert, aus einem Archiv von rund 15 GB Originalbildern</span></div>
-        <div class="kpi"><strong>über 8'000 Namen</strong><span>im Register: Personen, Gebäude, Adressen und Flurnamen</span></div>
+        <div class="kpi"><strong>über 9'700 Namen</strong><span>im Register: Personen, Gebäude, Adressen und Flurnamen</span></div>
         <div class="kpi"><strong>über 120 h</strong><span>Aufwand seit Sommer 2026</span></div>
       </div>
     </section>
@@ -80,7 +80,7 @@
 
     <section id="beispiel">
       <h2>Der Ablauf einer Suche: die Frage nach der Mühle</h2>
-      <p class="section-lead">Hier steckt der Kern des Systems. An einer einzelnen Frage zeigt sich Schritt für Schritt, wann ein Sprachmodell aufgerufen wird, wann fester Programmcode entscheidet und wo das System bewusst anhält. Pro Frage gibt es bis zu drei Aufrufe an Sprachmodelle (gpt-4o-mini von OpenAI für Planung und Reranking, Gemini 3.1 Flash-Lite von Google für die Antwort), dazu einen an das Embedding-Modell. Jede Anfrage wird mit Antwortzeit, Zahl der Treffer und Bewertung protokolliert, ohne IP-Adressen und mit pseudonymer Sitzungskennung.</p>
+      <p class="section-lead">Hier steckt der Kern des Systems. An einer einzelnen Frage zeigt sich Schritt für Schritt, wann ein Sprachmodell aufgerufen wird, wann fester Programmcode entscheidet und wo das System bewusst anhält. Bei einer Wissensfrage arbeiten in der Regel drei Modelle nacheinander: gpt-4o-mini von OpenAI plant, Rerank 5 Pro von Cohere bewertet die Fundstellen, Gemini 3.1 Flash-Lite von Google formuliert die Antwort. Dazu kommt das Embedding-Modell. Jede Anfrage wird mit Antwortzeit, Zahl der Treffer und Bewertung protokolliert, ohne IP-Adressen und mit pseudonymer Sitzungskennung.</p>
       <ol class="steps">
         <li><p><strong>Die Frage kommt an.</strong> Im Web-Chat oder auf Telegram schreibt jemand: «Wer hat die Mühle betrieben?» Beide Oberflächen geben die Frage an dieselbe Programmierschnittstelle auf dem Server weiter, zusammen mit den letzten Nachrichten des Gesprächs.</p></li>
         <li><p><strong>Erster Modellaufruf: Die Frage wird verstanden (Intent Router).</strong> Das Sprachmodell liest Frage und Gesprächsverlauf und füllt ein festes Formular aus (Structured Outputs): Was will die Person wissen? Welche Namen, Gebäude und Orte kommen vor? Wie lautet die Frage, eigenständig und vollständig formuliert (Query Rewriting)? Das Formular kommt an den Programmcode zurück, der es prüft (Pydantic), bevor es weitergeht.</p>
@@ -88,7 +88,7 @@
         <li><p><strong>Fester Code wählt den Weg.</strong> Ab hier entscheidet kein Sprachmodell, sondern Programmcode: Wissensfragen gehen in die Textsuche, Fotowünsche in die Fotosuche, beides kann gleichzeitig laufen. Fragen zum Bestand beantwortet der Katalog, Begrüssungen und themenfremde Fragen ein fester Text. Nennt das Formular einen Namen, gleicht der Code ihn mit dem Register ab und korrigiert Tippfehler.</p></li>
         <li><p><strong>Der Ort wird festgelegt (Metadaten-Filter).</strong> Unter den Schriften ist ein grosser Band über die Kunstdenkmäler des ganzen Bezirks Dietikon. Er soll durchsuchbar sein, darf aber keine Mühlen aus Nachbargemeinden in die Antwort bringen. Darum trägt jeder Textabschnitt in der Datenbank ein Merkmal mit der Gemeinde, auf die er sich bezieht. Die Suche lässt aus den Vereinsschriften alle Stellen zu, aus dem Bezirksband nur die zu Birmensdorf. Fragt jemand ausdrücklich nach Dietikon, gilt Dietikon.</p></li>
         <li><p><strong>Zwei Suchen in der Vektordatenbank (Hybrid Search).</strong> Die Textabschnitte liegen in Qdrant, einer Vektordatenbank auf dem eigenen Server. Mit der eigenständigen Suchfrage laufen dort zwei Suchen gleichzeitig. Die <em>semantische Suche</em> vergleicht Bedeutungen: Das Embedding-Modell wandelt die Frage in einen Zahlenvektor um, Qdrant sucht die Abschnitte mit den ähnlichsten Vektoren. So findet sie die Stelle über das «Mahlen», auch wenn nach dem «Müller» gefragt wird. Die <em>Stichwortsuche</em> (BM25) sucht dagegen die genauen Wörter und trifft Hof- und Familiennamen, die die semantische Suche verwischt. Ein Verfahren namens Reciprocal Rank Fusion führt beide Ranglisten zu einer zusammen. Bei Namen und Adressen sucht das System zusätzlich wortgenau, damit die Hausnummer 2 nicht die 20 trifft.</p></li>
-        <li><p><strong>Zweiter Modellaufruf: Prüfen (Reranking und Relevanzschwelle).</strong> Die besten rund drei Dutzend Fundstellen gehen noch einmal an dasselbe Sprachmodell, diesmal mit einer anderen Aufgabe: Es bewertet jede Stelle auf einer Skala von 0 (passt nicht) bis 3 (beantwortet die Frage direkt), nach dem Prinzip LLM-as-a-Judge. Liegt keine Stelle über der Schwelle, hält das System hier an und meldet, dass im Bestand keine Angaben vorliegen. Es entsteht gar keine Antwort, die erfunden sein könnte.</p></li>
+        <li><p><strong>Zweiter Modellaufruf: Prüfen (Reranking und Relevanzschwelle).</strong> Die besten bis zu 50 Fundstellen gehen an ein Modell, das nur eine Aufgabe hat (Cross-Encoder): Es liest die Frage zusammen mit jeder einzelnen Stelle und gibt einen Wert zwischen 0 (passt nicht) und 1 (passt genau) zurück. Danach entscheidet wieder fester Code. Schwache Stellen fallen weg, und liegt keine über der Schwelle, hält das System hier an und meldet, dass im Bestand keine Angaben vorliegen. Es entsteht gar keine Antwort, die erfunden sein könnte.</p></li>
         <li><p><strong>Dritter Modellaufruf: Antworten mit Beleg (Grounding).</strong> Das Sprachmodell bekommt nur die geprüften Stellen und formuliert daraus die Antwort. Wo es eine Stelle verwendet, setzt es einen nummerierten Marker. Der Programmcode ersetzt die Marker durch die Quellenzeile mit Titel, Heft und Seite aus einem geprüften Katalog, so kann das Modell keine Seitenzahl erfinden. Findet die Fotosuche passende Bilder, erscheint unter der Antwort zusätzlich ein Knopf zur Galerie.</p></li>
         <li><p><strong>Die Folgefrage.</strong> Das System merkt sich die letzten Nachrichten des Gesprächs und gibt sie beim nächsten Aufruf mit. Darum versteht es Rückbezüge wie «davon», «sie» oder «dort». Die Fotosuche selbst braucht danach kein generatives Sprachmodell mehr: Namen sucht sie wortgenau in den Bildbeschreibungen, Sachthemen hybrid wie bei den Texten, also mit Stichwortsuche und Embedding-Modell, und sie unterscheidet, wer auf einem Bild zu sehen ist und wer es aufgenommen hat.</p>
           <div class="example"><span class="example-label">Vereinfachtes Beispiel</span>Folgefrage: «Gibt es Fotos davon?»<br>→ Absicht: Fotosuche · Gegenstand: Mühle · Ort: Birmensdorf<br>→ Eigenständige Suchfrage: «Gibt es Fotos der Mühle in Birmensdorf?»</div></li>
@@ -100,20 +100,21 @@
       <p class="section-lead">Sieben Fähigkeiten, gemessen gegen ein festes Testset (Ground Truth) mit rund hundert Testfällen in vier Suiten. Jede Änderung wird gemessen, bevor sie übernommen wird.</p>
       <div class="table-wrap">
         <table class="results">
-          <thead><tr><th scope="col">Fähigkeit</th><th scope="col">Messgrösse</th><th scope="col">Erster Prototyp → heute</th></tr></thead>
+          <thead><tr><th scope="col">Fähigkeit</th><th scope="col">Messgrösse</th><th scope="col">Erster Prototyp → MVP, 24 Schriften</th><th scope="col">Heute, 88 Schriften</th></tr></thead>
           <tbody>
-            <tr><td><strong>Namen und Adressen</strong><span>Höfe, Strassen, Familien und Hausnummern werden wortgenau gesucht, Tippfehler fängt das Register auf</span></td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Prototyp → heute">77.3&nbsp;% → 98.7&nbsp;%</td></tr>
-            <tr><td><strong>Sachthemen</strong><span>Offene Fragen, etwa zur Schule oder zum Gewerbe, laufen über die hybride Suche mit Reranking</span></td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Prototyp → heute">45.0&nbsp;% → 79.4&nbsp;%</td></tr>
-            <tr><td><strong>Fragen ohne Beleg</strong><span>Steht im Bestand nichts zur Frage, sagt das System das, statt eine Antwort zu erzeugen</span></td><td data-label="Messgrösse">korrekt mit «keine Angaben» beantwortet</td><td class="cost" data-label="Erster Prototyp → heute">4 von 5 → 5 von 5</td></tr>
-            <tr><td><strong>Teilwissen</strong><span>Bei mehrteiligen Fragen beantwortet das System den belegten Teil und nennt, wozu Angaben fehlen</span></td><td data-label="Messgrösse">Lücken korrekt benannt</td><td class="cost" data-label="Erster Prototyp → heute">4 von 4</td></tr>
-            <tr><td><strong>Fotosuche</strong><span>Unterscheidet abgebildete Personen von Fotografierenden und filtert nach Jahren, ohne generatives Sprachmodell</span></td><td data-label="Messgrösse">richtige Bilder unter den ersten zehn (Recall@10)</td><td class="cost" data-label="Erster Prototyp → heute">29.9&nbsp;% → 100.0&nbsp;%</td></tr>
-            <tr><td><strong>Absicht erkennen</strong><span>Wissensfrage, Fotosuche, Frage zum Bestand oder Begrüssung, in einem einzigen Modellaufruf</span></td><td data-label="Messgrösse">richtig erkannte Fragen</td><td class="cost" data-label="Erster Prototyp → heute">33 von 40 → 40 von 40</td></tr>
-            <tr><td><strong>Folgefragen</strong><span>«Wann wurde sie gebaut?» oder «Gibt es Fotos davon?» werden aus dem Gesprächsverlauf aufgelöst</span></td><td data-label="Messgrösse">richtig verstandene Gesprächsschritte</td><td class="cost" data-label="Erster Prototyp → heute">13 von 15 → 15 von 15</td></tr>
+            <tr><td><strong>Namen und Adressen</strong><span>Höfe, Strassen, Familien und Hausnummern werden wortgenau gesucht, Tippfehler fängt das Register auf</span></td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Prototyp → MVP, 24 Schriften">77.3&nbsp;% → 98.7&nbsp;%</td><td class="cost" data-label="Heute, 88 Schriften">93.5&nbsp;%</td></tr>
+            <tr><td><strong>Sachthemen</strong><span>Offene Fragen, etwa zur Schule oder zum Gewerbe, laufen über die hybride Suche mit Reranking</span></td><td data-label="Messgrösse">Trefferquote (Recall)</td><td class="cost" data-label="Erster Prototyp → MVP, 24 Schriften">45.0&nbsp;% → 79.4&nbsp;%</td><td class="cost" data-label="Heute, 88 Schriften">61.9&nbsp;%</td></tr>
+            <tr><td><strong>Fragen ohne Beleg</strong><span>Steht im Bestand nichts zur Frage, sagt das System das, statt eine Antwort zu erzeugen</span></td><td data-label="Messgrösse">korrekt mit «keine Angaben» beantwortet</td><td class="cost" data-label="Erster Prototyp → MVP, 24 Schriften">4 von 5 → 5 von 5</td><td class="cost" data-label="Heute, 88 Schriften">9 von 9</td></tr>
+            <tr><td><strong>Teilwissen</strong><span>Bei mehrteiligen Fragen beantwortet das System den belegten Teil und nennt, wozu Angaben fehlen</span></td><td data-label="Messgrösse">Lücken korrekt benannt</td><td class="cost" data-label="Erster Prototyp → MVP, 24 Schriften">4 von 4</td><td class="cost" data-label="Heute, 88 Schriften">4 von 4</td></tr>
+            <tr><td><strong>Fotosuche</strong><span>Unterscheidet abgebildete Personen von Fotografierenden und filtert nach Jahren, ohne generatives Sprachmodell</span></td><td data-label="Messgrösse">richtige Bilder unter den ersten zehn (Recall@10)</td><td class="cost" data-label="Erster Prototyp → MVP, 24 Schriften">29.9&nbsp;% → 100.0&nbsp;%</td><td class="cost" data-label="Heute, 88 Schriften">97.2&nbsp;%</td></tr>
+            <tr><td><strong>Absicht erkennen</strong><span>Wissensfrage, Fotosuche, Frage zum Bestand oder Begrüssung, in einem einzigen Modellaufruf</span></td><td data-label="Messgrösse">richtig erkannte Fragen</td><td class="cost" data-label="Erster Prototyp → MVP, 24 Schriften">33 von 40 → 40 von 40</td><td class="cost" data-label="Heute, 88 Schriften">40 von 40</td></tr>
+            <tr><td><strong>Folgefragen</strong><span>«Wann wurde sie gebaut?» oder «Gibt es Fotos davon?» werden aus dem Gesprächsverlauf aufgelöst</span></td><td data-label="Messgrösse">richtig verstandene Gesprächsschritte</td><td class="cost" data-label="Erster Prototyp → MVP, 24 Schriften">13 von 15 → 15 von 15</td><td class="cost" data-label="Heute, 88 Schriften">15 von 15</td></tr>
           </tbody>
         </table>
       </div>
       <p class="below-table">Der erste Prototyp ist der Stand von Ende Oktober 2026. Die Werte gelten gegenüber diesem Testset: Wo 40 von 40 steht, besteht das System alle Fragen, die bisher formuliert wurden, nicht jede denkbare Frage. Das ist bei RAG-Systemen der übliche Weg. Ein Testset deckt zuerst die typischen Fälle ab und wächst dann mit schwierigeren Fragen, Grenzfällen (Edge Cases) und mit Fehlern, die Testerinnen und Tester im Betrieb melden. Jeder gemeldete Fehler wird zum neuen Testfall, damit er nicht wiederkommt. 100&nbsp;% sind dabei kein Ziel: Für jede Fähigkeit braucht es eine vernünftige Grenze, was gut genug ist, etwa bei Sachthemen, wo relevante und nur verwandte Stellen ineinander übergehen. Die Testfragen enthalten Inhalte aus dem Archiv und werden deshalb nicht veröffentlicht. Aufbau des Testsets, Messgrössen und alle Zwischenschritte stehen in der <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/evaluation.md#deutsche-fassung" target="_blank" rel="noopener">Evaluation auf GitHub</a>.</p>
-      <p class="below-table">Alle Läufe nutzen gpt-4o-mini von OpenAI. Eine wichtige Erkenntnis: Das grössere gpt-4o brachte keine besseren Treffer, kostet aber pro Token rund das Fünfzehnfache. Viel gebracht hat dagegen die Bereinigung der Daten beim Einlesen, etwa über 5'000 durch Silbentrennung zerrissene Wörter.</p>
+      <p class="below-table"><strong>Warum einzelne Werte heute tiefer sind:</strong> Mitte Dezember 2026 wuchs der Bestand von 24 auf 88 Schriften, und das Testset wurde überarbeitet, mit neuen Soll-Stellen und vier zusätzlichen Fragen ohne Beleg. Die beiden Spalten sind darum nicht direkt vergleichbar. Bei Sachthemen zählt die Trefferquote nur die vorher festgelegten Seiten; andere passende Stellen, die es im grösseren Bestand häufiger gibt, zählen nicht mit. Deshalb beurteilte zusätzlich ein zweites Sprachmodell jede gelieferte Stelle, mit Kontrolle einer Stichprobe von Hand: 75&nbsp;% passen zur Frage, weitere 23&nbsp;% teilweise. Bei der Fotosuche findet eine von zwölf Anfragen nur noch 6 von 9 erwarteten Bildern; das hat nichts mit den neuen Schriften zu tun und ist noch offen.</p>
+      <p class="below-table">Die Läufe bis zum MVP nutzen gpt-4o-mini von OpenAI. Eine wichtige Erkenntnis: Das grössere gpt-4o brachte keine besseren Treffer, kostet aber pro Token rund das Fünfzehnfache. Viel gebracht hat dagegen die Bereinigung der Daten beim Einlesen, etwa über 5'000 durch Silbentrennung zerrissene Wörter.</p>
     </section>
 
     <section id="spielregeln">
@@ -134,7 +135,7 @@
 
     <section id="technik">
       <h2>Architektur und Tech-Stack</h2>
-      <p class="section-lead">Eine Anfrage durchläuft sechs Schichten, von der Oberfläche bis zum Speicher. Nur die Sprachmodelle und das Embedding-Modell laufen über externe Programmierschnittstellen (OpenAI, Google über OpenRouter), alles andere auf einem eigenen Server in Europa.</p>
+      <p class="section-lead">Eine Anfrage durchläuft sechs Schichten, von der Oberfläche bis zum Speicher. Nur die Modelle laufen über externe Programmierschnittstellen (OpenAI direkt, Google und Cohere über OpenRouter), alles andere auf einem eigenen Server in Europa.</p>
       <div class="arch">
         <div class="arch-stack">
           <div class="layer">
@@ -151,7 +152,7 @@
           </div>
           <div class="layer">
             <div class="layer-name">Suche und Prüfung<small>Retrieval</small></div>
-            <div class="chips"><span class="chip">Hybride Suche (RRF)</span><span class="chip">Wortgenaue Registersuche</span><span class="chip">LLM-Reranker</span><span class="chip gov">Relevanzschwelle</span><span class="chip plan">Lokaler Cross-Encoder</span></div>
+            <div class="chips"><span class="chip">Hybride Suche (RRF)</span><span class="chip">Wortgenaue Registersuche</span><span class="chip">Reranker (Cross-Encoder)</span><span class="chip gov">Relevanzschwelle</span><span class="chip plan">Reranker lokal betreiben</span></div>
           </div>
           <div class="layer">
             <div class="layer-name">Antwort und Zitate<small>Synthese und Belege</small></div>
@@ -159,7 +160,7 @@
           </div>
           <div class="layer">
             <div class="layer-name">Speicher<small>Index und Bestand</small></div>
-            <div class="chips"><span class="chip">Qdrant</span><span class="chip">Katalog der Schriften</span><span class="chip">Gemeinde pro Abschnitt</span><span class="chip">Foto-Server</span><span class="chip plan">Texterkennung (OCR) für neue Scans</span></div>
+            <div class="chips"><span class="chip">Qdrant</span><span class="chip">Katalog der Schriften</span><span class="chip">Gemeinde pro Abschnitt</span><span class="chip">Foto-Server</span><span class="chip">Texterkennung (OCR) für Scans</span></div>
           </div>
         </div>
         <div class="arch-side">
@@ -177,7 +178,8 @@
 
       <h3 class="stack-title">Tech-Stack</h3>
       <dl class="stack">
-        <div><dt>Sprachmodell</dt><dd>OpenAI gpt-4o-mini für Intent Router und Reranking; Google Gemini 3.1 Flash-Lite über OpenRouter für die Antworten (Rückfall gpt-4o-mini)</dd></div>
+        <div><dt>Sprachmodell</dt><dd>OpenAI gpt-4o-mini für den Intent Router; Google Gemini 3.1 Flash-Lite über OpenRouter für die Antworten (Rückfall gpt-4o-mini)</dd></div>
+        <div><dt>Reranking</dt><dd>Cohere Rerank 5 Pro über OpenRouter; fällt der Dienst aus, gilt die Reihenfolge der hybriden Suche</dd></div>
         <div><dt>Embeddings</dt><dd>OpenAI text-embedding-3-small, dazu BM25 lokal auf dem Server (FastEmbed)</dd></div>
         <div><dt>Orchestrierung</dt><dd>Eigener Python-Service mit FastAPI und Pydantic, bewusst ohne Framework wie LangChain oder LlamaIndex, damit jeder Schritt einzeln messbar und erklärbar bleibt</dd></div>
         <div><dt>Vektordatenbank</dt><dd>Qdrant, selbst betrieben in Docker, hybride Abfrage mit Reciprocal Rank Fusion</dd></div>

@@ -222,11 +222,11 @@ table.results { width: 100%; border-collapse: collapse; font-size: 15.5px; }
 .results thead th { background: var(--green-50); font-size: 14px; font-weight: 600; color: var(--green-800); }
 .results tbody tr:last-child td { border-bottom: 0; }
 .results td { color: var(--muted); }
-.results td:first-child { width: 52%; }
+.results td:first-child { width: 44%; }
 .results td:first-child strong { display: block; color: var(--fg); font-weight: 600; }
 .results td:first-child span { display: block; font-size: 14.5px; line-height: 1.5; margin-top: 2px; }
-.results td:nth-child(2) { width: 28%; }
-.results td.cost { color: var(--fg); width: 20%; font-weight: 600; white-space: nowrap; }
+.results td:nth-child(2) { width: 22%; }
+.results td.cost { color: var(--fg); width: 17%; font-weight: 600; white-space: nowrap; }
 .below-table { margin: 22px 0 0; color: var(--muted); max-width: var(--measure); }
 
 /* ---------- Architekturbild (HTML statt Grafik: passt sich jeder Breite an) ---------- */

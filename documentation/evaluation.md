@@ -43,9 +43,27 @@ For questions about names and addresses, a script determined the expected pages 
 | Intent detection | 33 of 40 | 40 of 40 |
 | Follow-up questions in dialogue | 13 of 15 | 15 of 15 |
 
-"First version" is the state of 28 and 29 October 2026, measured with the same test set as the MVP. All runs use OpenAI gpt-4o-mini.
+"First version" is the state of 28 and 29 October 2026, measured with the same test set as the MVP. The runs in this table use OpenAI gpt-4o-mini.
 
 **Photo search re-measured and repaired (18 and 19 November 2026).** The photo figures were first measured on 29 October 2026 (94.2 % among the top 10, 95.0 % among the top 5, 2 of 2). The next day, the unified planner and the name correction were added, and the photo suite was not re-run. A re-measurement on 18 November gave 85.8 %, 86.7 % and 1 of 2. There were three causes: "Photos of <person>" was read as "taken by", so pictures showing the person were missing; the name correction turned an unknown full name into a similar local name; and a building query searched only for the exact compound word. The fixes of 19 November: without a clear signal such as "taken by", the search shows both groups; a name is corrected only if the whole name is similar; and fixed word rules decide whether a term is searched exactly (names, streets) or with related words (general terms such as mill or post). The table shows the values after these fixes. For one building query, the expected list was corrected from 22 to 9 pictures: the 13 removed pictures mention only a street name, a postcard, a bus or a person's job title and do not show the building. With the old list, the values would be 99.2 % and 95.0 %. With 12 photo queries, 100 % means that every query finds its expected pictures among the top ten, not that the search is flawless.
+
+## Larger collection: 88 publications (15 December 2026)
+
+In mid-December 2026 the collection grew from 24 to 88 publications. All texts were processed again, the reranker was replaced by a cross-encoder (Cohere Rerank 5 Pro), and every passage received an additional context for the search. The test set was revised at the same time: expected passages from the new publications were added, some expected passages were reassigned, and 4 questions without evidence were added. It now has 103 test cases.
+
+| Metric | MVP, 24 publications | Today, 88 publications |
+| --- | ---: | ---: |
+| Text search: recall for names and addresses | 98.7 % | 93.5 % |
+| Text search: precision for names and addresses | 93.5 % | 91.7 % |
+| Text search: recall for topics | 79.4 % | 61.9 % |
+| Text search: questions without evidence answered with "no information" | 5 of 5 | 9 of 9 |
+| Text search: gaps named correctly in multi-part questions | 4 of 4 | 4 of 4 |
+| Photo search: correct pictures among the top 10 | 100.0 % | 97.2 % |
+| Photo search: share of correct pictures among the top 5 | 95.0 % | 96.7 % |
+| Intent detection | 40 of 40 | 40 of 40 |
+| Follow-up questions in dialogue | 15 of 15 | 15 of 15 |
+
+**The columns are not directly comparable,** because the collection and the test set changed together. For topics, recall only counts pages defined in advance. In a larger collection, more passages fit a question, and those outside the list do not count. A second language model (Gemini 3.8 Flash) therefore judged every passage returned for the topical questions, without knowing the system variant: of 120 passages, 90 fit the question (75 %), 27 partly and 3 not at all. In a sample of 12 passages checked by hand, 11 judgements matched. The lower recall for names and one photo query that now finds 6 of 9 expected pictures remain open points.
 
 ## Step by step: what moved the numbers (text search)
 
@@ -65,7 +83,7 @@ A model comparison during development showed the same recall for the larger gpt-
 
 ## Limitations
 
-- **Small test set:** 99 cases cover the most important question types, but not the full range of real questions. The cases were compiled by the developer.
+- **Small test set:** 103 cases cover the most important question types, but not the full range of real questions. The cases were compiled by the developer.
 - **No broad user test yet:** the MVP has passed technical and functional testing. Tests with people from the society and the village are the next step.
 - **Variability of language models:** answers can vary between runs. Critical behaviour such as the "no information" answer was checked over several runs.
 - **Retrieval, not answer quality:** most metrics measure whether the right pages and pictures are found. The wording of the answers was checked by hand, not scored automatically.
@@ -121,9 +139,27 @@ Bei Fragen zu Namen und Adressen ermittelte ein Skript die erwarteten Seiten, in
 | Absichtserkennung | 33 von 40 | 40 von 40 |
 | Folgefragen im Dialog | 13 von 15 | 15 von 15 |
 
-«Erster Wurf» ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset wie das MVP. Alle Läufe nutzen gpt-4o-mini von OpenAI.
+«Erster Wurf» ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset wie das MVP. Die Läufe in dieser Tabelle nutzen gpt-4o-mini von OpenAI.
 
 **Fotosuche nachgemessen und repariert (18. und 19.11.2026).** Die Fotowerte wurden zuerst am 29.10.2026 gemessen (94.2 % unter den ersten zehn, 95.0 % unter den ersten fünf, 2 von 2). Am Tag danach kamen der vereinigte Planer und die Namenskorrektur dazu, und die Foto-Suite lief nicht erneut. Eine Nachmessung am 18.11. ergab 85.8 %, 86.7 % und 1 von 2. Es gab drei Ursachen: «Fotos von <Person>» wurde als «fotografiert von» gelesen, sodass Bilder fehlten, auf denen die Person zu sehen ist; die Namenskorrektur machte aus einem unbekannten vollen Namen einen ähnlichen Namen aus dem Dorf; und eine Gebäudeanfrage suchte nur nach dem genauen zusammengesetzten Wort. Die Behebungen vom 19.11.: Ohne klares Signal wie «fotografiert von» zeigt die Suche beide Gruppen; ein Name wird nur korrigiert, wenn der ganze Name ähnlich ist; und feste Wortregeln entscheiden, ob ein Begriff exakt (Namen, Strassen) oder mit verwandten Wörtern gesucht wird (allgemeine Begriffe wie Mühle oder Post). Die Tabelle zeigt die Werte nach diesen Behebungen. Bei einer Gebäudeanfrage wurde die Soll-Liste von 22 auf 9 Bilder korrigiert: Die 13 entfernten Bilder erwähnen nur einen Strassennamen, eine Postkarte, ein Postauto oder eine Berufsbezeichnung und zeigen das Gebäude nicht. Mit der alten Liste lägen die Werte bei 99.2 % und 95.0 %. Bei 12 Fotoanfragen heisst 100 %, dass jede Anfrage ihre erwarteten Bilder unter den ersten zehn findet, nicht dass die Suche fehlerfrei ist.
+
+## Grösserer Bestand: 88 Schriften (15.12.2026)
+
+Mitte Dezember 2026 wuchs der Bestand von 24 auf 88 Schriften. Alle Texte wurden neu aufbereitet, ein Cross-Encoder (Cohere Rerank 5 Pro) löste den bisherigen Reranker ab, und jeder Abschnitt bekam für die Suche eine zusätzliche Einordnung. Gleichzeitig wurde das Testset überarbeitet: Soll-Stellen aus den neuen Schriften kamen dazu, einzelne Soll-Stellen wurden neu zugeordnet, und 4 Fragen ohne Beleg wurden ergänzt. Es umfasst jetzt 103 Testfälle.
+
+| Messgrösse | MVP, 24 Schriften | Heute, 88 Schriften |
+| --- | ---: | ---: |
+| Textsuche: Trefferquote bei Namen und Adressen | 98.7 % | 93.5 % |
+| Textsuche: Präzision bei Namen und Adressen | 93.5 % | 91.7 % |
+| Textsuche: Trefferquote bei Sachthemen | 79.4 % | 61.9 % |
+| Textsuche: Fragen ohne Beleg mit «keine Angaben» beantwortet | 5 von 5 | 9 von 9 |
+| Textsuche: Lücken bei mehrteiligen Fragen korrekt benannt | 4 von 4 | 4 von 4 |
+| Fotosuche: richtige Bilder unter den ersten 10 | 100.0 % | 97.2 % |
+| Fotosuche: Anteil richtiger Bilder unter den ersten 5 | 95.0 % | 96.7 % |
+| Absichtserkennung | 40 von 40 | 40 von 40 |
+| Folgefragen im Dialog | 15 von 15 | 15 von 15 |
+
+**Die Spalten sind nicht direkt vergleichbar,** weil sich Bestand und Testset gleichzeitig geändert haben. Bei Sachthemen zählt die Trefferquote nur vorher festgelegte Seiten. In einem grösseren Bestand passen mehr Stellen zu einer Frage, und jene ausserhalb der Liste zählen nicht mit. Deshalb beurteilte ein zweites Sprachmodell (Gemini 3.8 Flash) jede gelieferte Stelle zu den Sachfragen, ohne die Systemvariante zu kennen: Von 120 Stellen passen 90 zur Frage (75 %), 27 teilweise und 3 nicht. In einer von Hand geprüften Stichprobe von 12 Stellen stimmten 11 Urteile überein. Offen sind die tiefere Trefferquote bei Namen und eine Fotoanfrage, die nur noch 6 von 9 erwarteten Bildern findet.
 
 ## Schritt für Schritt: was die Zahlen bewegt hat (Textsuche)
 
@@ -143,7 +179,7 @@ Ein Modellvergleich während der Entwicklung zeigte für das grössere gpt-4o di
 
 ## Grenzen
 
-- **Kleines Testset:** 99 Fälle decken die wichtigsten Fragetypen ab, aber nicht die ganze Breite echter Fragen. Zusammengestellt hat sie der Entwickler.
+- **Kleines Testset:** 103 Fälle decken die wichtigsten Fragetypen ab, aber nicht die ganze Breite echter Fragen. Zusammengestellt hat sie der Entwickler.
 - **Noch kein breiter Nutzertest:** Das MVP hat das technische und funktionale Testing durchlaufen. Tests mit Personen aus Verein und Dorf sind der nächste Schritt.
 - **Schwankungen von Sprachmodellen:** Antworten können von Lauf zu Lauf leicht abweichen. Kritisches Verhalten wie die Antwort «keine Angaben» wurde über mehrere Läufe geprüft.
 - **Suche, nicht Antwortqualität:** Die meisten Messgrössen prüfen, ob die richtigen Seiten und Bilder gefunden werden. Die Formulierung der Antworten wurde von Hand geprüft, nicht automatisch bewertet.

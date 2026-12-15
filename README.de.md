@@ -16,9 +16,9 @@ Eine einfache Vektorsuche reichte dafür nicht aus. Sie fand allgemeine Themen g
 
 ## Was das System kann
 
-- **Fragen zur Dorfgeschichte beantworten**, gestützt auf 2'543 Textabschnitte aus 24 Publikationen. Die Quellenzeile mit Heft und Seite erzeugt der Programmcode aus einem geprüften Katalog, nicht das Sprachmodell.
+- **Fragen zur Dorfgeschichte beantworten**, gestützt auf 3'101 Textabschnitte aus 88 Schriften. Die Quellenzeile mit Heft und Seite erzeugt der Programmcode aus einem geprüften Katalog, nicht das Sprachmodell.
 - **Fotos suchen** in 1'786 inventarisierten Einträgen. Die Suche unterscheidet, ob jemand auf dem Bild zu sehen ist oder fotografiert hat, und kommt ohne Sprachmodell aus.
-- **Tippfehler auffangen** über ein Namensregister mit 8'331 Personen, Gebäuden, Adressen und Flurnamen.
+- **Tippfehler auffangen** über ein Namensregister mit 9'729 Personen, Gebäuden, Adressen und Flurnamen.
 - **Folgefragen verstehen** wie «Wann wurde es gebaut?» oder «Gibt es dazu Fotos?».
 - **Allgemeine und spezifische Quellen auseinanderhalten:** Jeder Abschnitt trägt Gemeinde und Quellenart als Metadaten. Ein grosses regionales Standardwerk verdrängt so die Vereinsschriften nicht, und Fragen zu Nachbargemeinden funktionieren trotzdem.
 - **Lücken benennen:** Steht zu einer Frage nichts in den Schriften, sagt das System das, statt eine Antwort zu erfinden. Bei Teilwissen beantwortet es den belegten Teil und nennt, was fehlt.
@@ -40,7 +40,7 @@ flowchart LR
 1. **Planer:** Ein einziger Aufruf an das Sprachmodell erkennt die Absicht (Wissensfrage, Fotosuche, Begrüssung), löst Bezüge auf frühere Fragen auf und zieht Namen heraus.
 2. **Namensregister:** Namen werden mit dem Register abgeglichen und bei Tippfehlern korrigiert. Der Abgleich läuft im Arbeitsspeicher und dauert weniger als eine Millisekunde.
 3. **Suche:** Fragen nach Namen und Adressen laufen über eine wortgenaue Registersuche. Offene Sachthemen laufen über eine hybride Suche, die Vektorsuche und Stichwortsuche (BM25) mit Reciprocal Rank Fusion verbindet.
-4. **Reranker und Schwelle:** Ein Sprachmodell bewertet die gefundenen Stellen. Liegt keine über der Schwelle, bricht das System vor der Antwort ab.
+4. **Reranker und Schwelle:** Ein spezialisiertes Modell (Cross-Encoder) bewertet jede gefundene Stelle einzeln. Liegt keine über der Schwelle, bricht das System vor der Antwort ab.
 5. **Antwort und Quellen:** Das Sprachmodell schreibt die Antwort und setzt nur nummerierte Marker. Die sichtbare Quellenzeile baut der Code aus dem Katalog.
 
 Jeder Textabschnitt wurde beim Einlesen mit einer Kopfzeile zu Werk, Kapitel und Jahr versehen (Contextual Retrieval). Silbentrennungen sind bereinigt, und Absätze über Seitengrenzen hinweg sind zusammengeführt.
@@ -49,25 +49,28 @@ Jeder Textabschnitt wurde beim Einlesen mit einer Kopfzeile zu Werk, Kapitel und
 
 Jede Änderung wurde vor der Übernahme gegen ein festes Testset (Ground Truth) mit 99 Testfällen in vier Suiten gemessen (Regressionstests). Die Testfragen enthalten Inhalte aus dem Archiv und werden deshalb nicht veröffentlicht.
 
-| Messgrösse | Erster Wurf | MVP |
-| --- | ---: | ---: |
-| Textsuche: Trefferquote bei Fragen zu Namen und Adressen | 77.3 % | 98.7 % |
-| Textsuche: Trefferquote bei Sachthemen | 45.0 % | 79.4 % |
-| Textsuche: Fragen ohne Beleg korrekt mit «keine Angaben» beantwortet | 4 von 5 | 5 von 5 |
-| Textsuche: Lücken bei mehrteiligen Fragen korrekt benannt | – | 4 von 4 |
-| Fotosuche: richtige Bilder unter den ersten 10 | 29.9 % | 100.0 % |
-| Fotosuche: Anteil richtiger Bilder unter den ersten 5 | 33.3 % | 95.0 % |
-| Erkennung der Absicht | 33 von 40 | 40 von 40 |
-| Folgefragen im Dialog richtig verstanden | 13 von 15 | 15 von 15 |
+| Messgrösse | Erster Wurf | MVP | Heute (88 Schriften) |
+| --- | ---: | ---: | ---: |
+| Textsuche: Trefferquote bei Fragen zu Namen und Adressen | 77.3 % | 98.7 % | 93.5 % |
+| Textsuche: Trefferquote bei Sachthemen | 45.0 % | 79.4 % | 61.9 % |
+| Textsuche: Fragen ohne Beleg korrekt mit «keine Angaben» beantwortet | 4 von 5 | 5 von 5 | 9 von 9 |
+| Textsuche: Lücken bei mehrteiligen Fragen korrekt benannt | – | 4 von 4 | 4 von 4 |
+| Fotosuche: richtige Bilder unter den ersten 10 | 29.9 % | 100.0 % | 97.2 % |
+| Fotosuche: Anteil richtiger Bilder unter den ersten 5 | 33.3 % | 95.0 % | 96.7 % |
+| Erkennung der Absicht | 33 von 40 | 40 von 40 | 40 von 40 |
+| Folgefragen im Dialog richtig verstanden | 13 von 15 | 15 von 15 | 15 von 15 |
 
-Erster Wurf ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset wie das MVP (Stand 16.11.2026; Fotosuche am 18.11.2026 nachgemessen und am 19.11.2026 repariert, siehe [Evaluation](documentation/evaluation.md#deutsche-fassung)). Alle Läufe nutzen gpt-4o-mini von OpenAI. Ein Vergleich mit dem grösseren gpt-4o brachte keine höhere Trefferquote, deshalb blieb es beim kleineren und deutlich günstigeren Modell.
+Erster Wurf ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset wie das MVP (Stand 16.11.2026; Fotosuche am 18.11.2026 nachgemessen und am 19.11.2026 repariert, siehe [Evaluation](documentation/evaluation.md#deutsche-fassung)). Die Läufe bis zum MVP nutzen gpt-4o-mini von OpenAI. Ein Vergleich mit dem grösseren gpt-4o brachte keine höhere Trefferquote, deshalb blieb es beim kleineren und deutlich günstigeren Modell.
+
+«Heute» ist der Stand vom 15.12.2026. Seit dem MVP wuchs der Bestand von 24 auf 88 Schriften, und das Testset wurde überarbeitet (jetzt 103 Testfälle). Die Spalten sind deshalb nicht direkt vergleichbar; die Einordnung steht in der [Evaluation](documentation/evaluation.md#deutsche-fassung).
 
 ## Technik
 
 | Bereich | Eingesetzt |
 | --- | --- |
 | Backend | Python 3.11, FastAPI, Pydantic, eigener Code ohne LangChain oder LlamaIndex |
-| Sprachmodell | OpenAI gpt-4o-mini für Planung und Reranking; Google Gemini 3.1 Flash-Lite über OpenRouter für die Antworten (Rückfall gpt-4o-mini) |
+| Sprachmodell | OpenAI gpt-4o-mini für die Planung; Google Gemini 3.1 Flash-Lite über OpenRouter für die Antworten (Rückfall gpt-4o-mini) |
+| Reranking | Cohere Rerank 5 Pro über OpenRouter |
 | Embeddings | OpenAI text-embedding-3-small (dicht), FastEmbed BM25 deutsch (lokal) |
 | Vektordatenbank | Qdrant 1.16.1, selbst betrieben in Docker |
 | Namensregister | RapidFuzz |

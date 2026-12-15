@@ -4,7 +4,7 @@
 
 > A German version follows below. · Eine deutsche Fassung folgt weiter unten.
 
-This document describes how the Museum Hybrid RAG system is built: its components, how a question flows through them, how the content is prepared, and how the system is operated. It reflects the MVP as of November 2026.
+This document describes how the Museum Hybrid RAG system is built: its components, how a question flows through them, how the content is prepared, and how the system is operated. It reflects the system as of 15 December 2026.
 
 ## Overview
 
@@ -26,9 +26,9 @@ flowchart TD
         Chat["Chat service"]
         Planner["Planner<br/>intent, follow-ups, names"]
         Register["Name register<br/>fuzzy matching"]
-        Catalog["Catalogue<br/>24 publications"]
+        Catalog["Catalogue<br/>88 publications"]
         Search["Hybrid search<br/>dense + BM25 + RRF"]
-        Rerank["LLM reranker<br/>relevance threshold"]
+        Rerank["Reranker<br/>relevance threshold"]
         Answer["Answer<br/>Gemini 3.1 Flash-Lite"]
         Sources["Source line<br/>from catalogue"]
         Gallery["Photo search<br/>no generative model"]
@@ -58,10 +58,10 @@ flowchart TD
 | --- | --- |
 | Chat service | Single entry point for both channels. Web and Telegram only handle transport and display. |
 | Planner | One language model call with Structured Outputs: detects the intent, rewrites follow-up questions into standalone questions, extracts names and places, decides between name search and topic search. |
-| Name register | 8,331 people, buildings, addresses and field names with their spelling variants. Held in memory, fuzzy matching corrects typos in under a millisecond. |
-| Catalogue | Verified master data of all 24 publications (title, series, issue, author, year, type). Source of every citation and of answers about the collection. |
+| Name register | 9,729 people, buildings, addresses and field names with their spelling variants. Held in memory, fuzzy matching corrects typos in under a millisecond. |
+| Catalogue | Verified master data of all 88 publications (title, series, issue, author, year, type). Source of every citation and of answers about the collection. |
 | Hybrid search | Dense vectors and BM25 in Qdrant, fused with Reciprocal Rank Fusion. Exact word search for names and addresses. Metadata filters for municipality and source type. |
-| Reranker and threshold | A language model scores up to 35 candidate pages on a scale of 0 to 3. If no page reaches the threshold, the system answers "no information" without generating text. |
+| Reranker and threshold | A cross-encoder (Cohere Rerank 5 Pro) scores up to 50 passages individually between 0 and 1. If no passage reaches the threshold, the system answers "no information" without generating text. |
 | Answer and source line | The language model writes the answer with numbered markers only. Code validates the markers, removes them and builds the source line from the catalogue. |
 | Photo search | Separates people shown in a picture from people who took it, filters by year, uses exact word conditions for names and hybrid search for topics. |
 | Log | Timestamp, channel, question, latency, hit count and ratings, with a pseudonymous session key and no IP addresses. |
@@ -74,7 +74,7 @@ flowchart TD
    - Questions about names and addresses use an exact word search with word boundaries, so house number 2 does not match 20.
    - Open topics use hybrid search. The query is expanded with typical historical terms for the topic.
    - Metadata filters keep the answer within the municipality in question.
-4. **Reranking and threshold:** the language model scores the candidate pages (LLM as a judge). Pages below the threshold are dropped. If none is left, the system stops here.
+4. **Reranking and threshold:** the cross-encoder scores each passage against the question. Weak passages are dropped. If none clears the threshold, the system stops here. If the service is unavailable, the search continues in the order of the hybrid search.
 5. **Photo hint:** in parallel, the system counts matching photos and offers a button to view them.
 6. **Answer:** the language model answers only from the passages it was given (grounding). If part of a question is not covered, it says what is missing instead of filling the gap.
 7. **Source line:** code turns the markers into a citation with title, issue and page from the catalogue.
@@ -90,9 +90,9 @@ flowchart TD
 
 The quality of the answers depends mostly on how the content is prepared. The pipeline runs locally and writes to the database on the server.
 
-- **Text extraction and cleaning:** page numbers are removed, hyphenation at line ends is resolved (more than 5,000 split words), and paragraphs that run across a page break are merged.
+- **Text extraction and cleaning:** text comes from PDF and Word files; scans go through text recognition. Page numbers are removed, hyphenation at line ends is resolved (more than 5,000 split words), and paragraphs that run across a page break are merged.
 - **Chunking:** passages of two to three paragraphs with overlap, so that stories and descriptions are not cut in the middle. Pages with lists of publications are marked and excluded from normal search.
-- **Contextual retrieval:** every passage gets a header with work, chapter or narrator, year and a short summary. The header is used for the vectors; the answer model sees the clean original text.
+- **Contextual retrieval:** every passage gets a header with work, chapter or narrator, year and a short summary. In addition, a language model writes a short context for every passage that places it within the whole document. Header and context are used for search and reranking only; the context is never a source, and the answer model does not see it.
 - **Search on the original text:** the unchanged original text is indexed, so that names, dates and house numbers are preserved. Only the few passages in Swiss German get an additional Standard German translation for the vector search.
 - **Metadata:** source, pages, municipality and source type for filtering and citations.
 - **Name register:** names are extracted from all passages and photo records with a language model, consolidated and merged across spelling variants. Results are cached so that new documents can be added incrementally.
@@ -112,7 +112,7 @@ Every request is logged with latency, hit count and optional rating. A report sh
 
 ## Technology
 
-Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini and text-embedding-3-small, Google Gemini 3.1 Flash-Lite via OpenRouter (answers), FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. No LangChain or LlamaIndex; see [decisions.md](decisions.md).
+Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini and text-embedding-3-small, Google Gemini 3.1 Flash-Lite (answers) and Cohere Rerank 5 Pro (reranking) via OpenRouter, FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. No LangChain or LlamaIndex; see [decisions.md](decisions.md).
 
 ---
 
@@ -120,7 +120,7 @@ Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini and text-embeddi
 
 # Architektur
 
-Dieses Dokument beschreibt den Aufbau des Systems Museum Hybrid RAG: die Bausteine, den Weg einer Frage durch das System, die Aufbereitung der Inhalte und den Betrieb. Es entspricht dem MVP mit Stand November 2026.
+Dieses Dokument beschreibt den Aufbau des Systems Museum Hybrid RAG: die Bausteine, den Weg einer Frage durch das System, die Aufbereitung der Inhalte und den Betrieb. Es entspricht dem Stand vom 15.12.2026.
 
 ## Überblick
 
@@ -142,9 +142,9 @@ flowchart TD
         Chat["Chat-Service"]
         Planner["Planer<br/>Absicht, Folgefragen, Namen"]
         Register["Namensregister<br/>Fuzzy Matching"]
-        Catalog["Katalog<br/>24 Schriften"]
+        Catalog["Katalog<br/>88 Schriften"]
         Search["Hybride Suche<br/>dicht + BM25 + RRF"]
-        Rerank["LLM-Reranker<br/>Relevanzschwelle"]
+        Rerank["Reranker<br/>Relevanzschwelle"]
         Answer["Antwort<br/>Gemini 3.1 Flash-Lite"]
         Sources["Quellenzeile<br/>aus dem Katalog"]
         Gallery["Fotosuche<br/>ohne generatives Modell"]
@@ -174,10 +174,10 @@ flowchart TD
 | --- | --- |
 | Chat-Service | Gemeinsamer Einstieg für beide Kanäle. Web und Telegram kümmern sich nur um Übertragung und Darstellung. |
 | Planer | Ein Aufruf an das Sprachmodell mit Structured Outputs: erkennt die Absicht, formuliert Folgefragen zu eigenständigen Fragen um, zieht Namen und Orte heraus und entscheidet zwischen Namenssuche und Themensuche. |
-| Namensregister | 8'331 Personen, Gebäude, Adressen und Flurnamen mit ihren Schreibweisen. Liegt im Arbeitsspeicher; Fuzzy Matching korrigiert Tippfehler in weniger als einer Millisekunde. |
-| Katalog | Geprüfte Stammdaten aller 24 Schriften (Titel, Reihe, Heft, Autor, Jahr, Art). Quelle jeder Quellenangabe und der Antworten zum Bestand. |
+| Namensregister | 9'729 Personen, Gebäude, Adressen und Flurnamen mit ihren Schreibweisen. Liegt im Arbeitsspeicher; Fuzzy Matching korrigiert Tippfehler in weniger als einer Millisekunde. |
+| Katalog | Geprüfte Stammdaten aller 88 Schriften (Titel, Reihe, Heft, Autor, Jahr, Art). Quelle jeder Quellenangabe und der Antworten zum Bestand. |
 | Hybride Suche | Dichte Vektoren und BM25 in Qdrant, verbunden über Reciprocal Rank Fusion. Wortgenaue Suche bei Namen und Adressen. Metadaten-Filter für Gemeinde und Quellenart. |
-| Reranker und Schwelle | Ein Sprachmodell bewertet bis zu 35 Kandidatenseiten auf einer Skala von 0 bis 3. Erreicht keine Seite die Schwelle, antwortet das System mit «keine Angaben», ohne Text zu erzeugen. |
+| Reranker und Schwelle | Ein Cross-Encoder (Cohere Rerank 5 Pro) bewertet bis zu 50 Abschnitte einzeln mit einem Wert zwischen 0 und 1. Erreicht kein Abschnitt die Schwelle, antwortet das System mit «keine Angaben», ohne Text zu erzeugen. |
 | Antwort und Quellenzeile | Das Sprachmodell schreibt die Antwort und setzt nur nummerierte Marker. Der Code prüft die Marker, entfernt sie und baut die Quellenzeile aus dem Katalog. |
 | Fotosuche | Trennt abgebildete Personen von Fotografierenden, filtert nach Jahren, nutzt wortgenaue Bedingungen für Namen und hybride Suche für Sachthemen. |
 | Protokoll | Zeitpunkt, Kanal, Frage, Antwortzeit, Trefferzahl und Bewertungen, mit pseudonymer Sitzungskennung und ohne IP-Adressen. |
@@ -190,7 +190,7 @@ flowchart TD
    - Fragen nach Namen und Adressen laufen über eine wortgenaue Suche mit Wortgrenzen, sodass die Hausnummer 2 nicht die 20 trifft.
    - Offene Sachthemen laufen über die hybride Suche. Die Anfrage wird um typische historische Fachbegriffe zum Thema erweitert.
    - Metadaten-Filter halten die Antwort bei der gefragten Gemeinde.
-4. **Reranking und Schwelle:** Das Sprachmodell bewertet die Kandidatenseiten (LLM as a Judge). Seiten unter der Schwelle fallen weg. Bleibt keine übrig, hört das System hier auf.
+4. **Reranking und Schwelle:** Der Cross-Encoder bewertet jeden Abschnitt im Verhältnis zur Frage. Schwache Abschnitte fallen weg. Liegt keiner über der Schwelle, hört das System hier auf. Ist der Dienst nicht erreichbar, läuft die Suche in der Reihenfolge der hybriden Suche weiter.
 5. **Foto-Hinweis:** Parallel zählt das System passende Fotos und bietet einen Knopf an, um sie anzusehen.
 6. **Antwort:** Das Sprachmodell antwortet nur aus den übergebenen Textstellen (Grounding). Ist ein Teil der Frage nicht belegt, sagt es, was fehlt, statt die Lücke zu füllen.
 7. **Quellenzeile:** Der Code macht aus den Markern eine Quellenangabe mit Titel, Heft und Seite aus dem Katalog.
@@ -206,9 +206,9 @@ flowchart TD
 
 Die Qualität der Antworten hängt vor allem davon ab, wie die Inhalte aufbereitet sind. Die Pipeline läuft lokal und schreibt in die Datenbank auf dem Server.
 
-- **Textextraktion und Bereinigung:** Seitenzahlen werden entfernt, Silbentrennungen am Zeilenende aufgelöst (über 5'000 getrennte Wörter), und Absätze über einen Seitenwechsel hinweg zusammengeführt.
+- **Textextraktion und Bereinigung:** Der Text stammt aus PDF- und Word-Dateien, Scans laufen durch eine Texterkennung. Seitenzahlen werden entfernt, Silbentrennungen am Zeilenende aufgelöst (über 5'000 getrennte Wörter), und Absätze über einen Seitenwechsel hinweg zusammengeführt.
 - **Chunking:** Abschnitte aus zwei bis drei Absätzen mit Überlappung, damit Erzählungen und Beschreibungen nicht mittendrin abbrechen. Seiten mit Schriftenverzeichnissen werden markiert und aus der normalen Suche ausgeschlossen.
-- **Contextual Retrieval:** Jeder Abschnitt erhält eine Kopfzeile mit Werk, Kapitel oder Erzähler, Jahr und einer kurzen Zusammenfassung. Die Kopfzeile fliesst in die Vektoren ein; das Antwortmodell sieht den sauberen Originaltext.
+- **Contextual Retrieval:** Jeder Abschnitt erhält eine Kopfzeile mit Werk, Kapitel oder Erzähler, Jahr und einer kurzen Zusammenfassung. Zusätzlich schreibt ein Sprachmodell zu jedem Abschnitt eine kurze Einordnung in das ganze Dokument. Kopfzeile und Einordnung dienen nur der Suche und dem Reranking; die Einordnung ist nie eine Quelle, und das Antwortmodell sieht sie nicht.
 - **Suche auf dem Originaltext:** Indexiert wird der unveränderte Originaltext, damit Namen, Jahreszahlen und Hausnummern erhalten bleiben. Nur die wenigen Abschnitte in Mundart erhalten für die Vektorsuche zusätzlich eine hochdeutsche Übersetzung.
 - **Metadaten:** Quelle, Seiten, Gemeinde und Quellenart für Filter und Quellenangaben.
 - **Namensregister:** Namen werden mit einem Sprachmodell aus allen Abschnitten und Fotoeinträgen gezogen, bereinigt und über Schreibweisen hinweg zusammengeführt. Die Ergebnisse sind zwischengespeichert, sodass neue Dokumente schrittweise dazukommen können.
@@ -228,4 +228,4 @@ Jede Anfrage wird mit Antwortzeit, Trefferzahl und allfälliger Bewertung protok
 
 ## Technik
 
-Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini und text-embedding-3-small, Google Gemini 3.1 Flash-Lite über OpenRouter (Antworten), FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. Kein LangChain oder LlamaIndex; siehe [decisions.md](decisions.md).
+Python 3.11, FastAPI, Pydantic, Qdrant 1.16, OpenAI gpt-4o-mini und text-embedding-3-small, Google Gemini 3.1 Flash-Lite (Antworten) und Cohere Rerank 5 Pro (Reranking) über OpenRouter, FastEmbed (BM25), RapidFuzz, Streamlit, python-telegram-bot, SQLite, Docker Compose, Traefik, Nginx. Kein LangChain oder LlamaIndex; siehe [decisions.md](decisions.md).

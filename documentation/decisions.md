@@ -40,6 +40,7 @@ A selection of eleven decisions from the project's internal decision log (archit
 - **Decision:** gpt-4o-mini scores up to 35 candidate pages on a scale of 0 to 3. If no page reaches the threshold, the system answers "no information" deterministically, without generating text.
 - **Why and effect:** no extra GPU or cross-encoder on the server. Recall for topics rose from 60.4 % to 83.6 %. Questions without evidence are answered correctly with "no information" in 5 of 5 cases, stable over three runs.
 - **Price:** one extra model call per topic question (about 1.5 seconds). The threshold slightly lowers recall for topics, because weakly supported pages are dropped.
+- **Update (15 December 2026):** with 88 publications, a cross-encoder took over this task. Cohere Rerank 5 Pro scores up to 50 passages individually. On the larger collection, all 9 questions without evidence are answered correctly, and scoring is faster and cheaper than before. The price is a further external service; if it fails, the search continues without reranking.
 
 ## 6. Code builds the citation, not the language model
 
@@ -65,7 +66,7 @@ A selection of eleven decisions from the project's internal decision log (archit
 ## 9. A name register against typos and spelling variants
 
 - **Problem:** a single typo in a name led nowhere, and historical sources spell the same farmstead or family in different ways.
-- **Decision:** a language model extracted all names from texts and photo records once. They were consolidated into a register of 8,331 entries with variants, held in memory and matched with RapidFuzz.
+- **Decision:** a language model extracted all names from texts and photo records once. They were consolidated into a register of 8,331 entries (9,729 since December 2026) with variants, held in memory and matched with RapidFuzz.
 - **Why:** typos are corrected before the search, and all known spellings are searched together, in under a millisecond.
 - **Price:** the register needs a manual review now and then, and new documents have to be added to it.
 
@@ -125,6 +126,7 @@ Eine Auswahl von elf Entscheiden aus dem internen Entscheidungsprotokoll des Pro
 - **Entscheid:** gpt-4o-mini bewertet bis zu 35 Kandidatenseiten auf einer Skala von 0 bis 3. Erreicht keine Seite die Schwelle, antwortet das System fest mit «keine Angaben», ohne Text zu erzeugen.
 - **Begründung und Wirkung:** keine zusätzliche GPU und kein Cross-Encoder auf dem Server. Die Trefferquote bei Sachthemen stieg von 60.4 % auf 83.6 %. Fragen ohne Beleg werden in 5 von 5 Fällen korrekt mit «keine Angaben» beantwortet, stabil über drei Läufe.
 - **Preis:** ein zusätzlicher Modellaufruf pro Sachfrage (rund 1.5 Sekunden). Die Schwelle senkt die Trefferquote bei Sachthemen leicht, weil schwach belegte Seiten wegfallen.
+- **Nachtrag (15.12.2026):** Mit 88 Schriften übernahm ein Cross-Encoder diese Aufgabe. Cohere Rerank 5 Pro bewertet bis zu 50 Abschnitte einzeln. Auf dem grösseren Bestand werden alle 9 Fragen ohne Beleg korrekt beantwortet, und die Bewertung ist schneller und billiger als zuvor. Der Preis ist ein weiterer externer Dienst; fällt er aus, läuft die Suche ohne Reranking weiter.
 
 ## 6. Der Code baut die Quellenangabe, nicht das Sprachmodell
 
@@ -150,7 +152,7 @@ Eine Auswahl von elf Entscheiden aus dem internen Entscheidungsprotokoll des Pro
 ## 9. Ein Namensregister gegen Tippfehler und Schreibvarianten
 
 - **Problem:** Schon ein Tippfehler im Namen führte ins Leere, und historische Quellen schreiben denselben Hof oder dieselbe Familie unterschiedlich.
-- **Entscheid:** Ein Sprachmodell hat einmalig alle Namen aus Texten und Fotoeinträgen gezogen. Daraus entstand ein Register mit 8'331 Einträgen und ihren Schreibweisen, das im Arbeitsspeicher liegt und mit RapidFuzz abgeglichen wird.
+- **Entscheid:** Ein Sprachmodell hat einmalig alle Namen aus Texten und Fotoeinträgen gezogen. Daraus entstand ein Register mit 8'331 Einträgen (seit Dezember 2026: 9'729) und ihren Schreibweisen, das im Arbeitsspeicher liegt und mit RapidFuzz abgeglichen wird.
 - **Begründung:** Tippfehler werden vor der Suche korrigiert, und alle bekannten Schreibweisen werden gemeinsam gesucht, in weniger als einer Millisekunde.
 - **Preis:** Das Register braucht ab und zu eine Durchsicht von Hand, und neue Dokumente müssen eingepflegt werden.
 
