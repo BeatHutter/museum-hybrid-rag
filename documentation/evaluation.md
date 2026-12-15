@@ -63,7 +63,9 @@ In mid-December 2026 the collection grew from 24 to 88 publications. All texts w
 | Intent detection | 40 of 40 | 40 of 40 |
 | Follow-up questions in dialogue | 15 of 15 | 15 of 15 |
 
-**The columns are not directly comparable,** because the collection and the test set changed together. For topics, recall only counts pages defined in advance. In a larger collection, more passages fit a question, and those outside the list do not count. A second language model (Gemini 3.8 Flash) therefore judged every passage returned for the topical questions, without knowing the system variant: of 120 passages, 90 fit the question (75 %), 27 partly and 3 not at all. In a sample of 12 passages checked by hand, 11 judgements matched. The lower recall for names and one photo query that now finds 6 of 9 expected pictures remain open points.
+**The columns are not directly comparable,** because the collection and the test set changed together. For topics, recall only counts pages defined in advance. In a larger collection, more passages fit a question, and those outside the list do not count. A second language model (Gemini 3.8 Flash) therefore judged every passage returned for the topical questions, without knowing the system variant: of 120 passages, 90 fit the question (75 %), 27 partly and 3 not at all. In a sample of 12 passages checked by hand, 11 judgements matched. The lower recall for names remains an open point.
+
+**Photo search:** the lower value comes from one of twelve queries. The test searches there with a more general word than the chat and finds 6 of 9 expected pictures; the chat finds all 9. Behind it is a known weakness of the photo search: general words such as "Post" (post office) do not always find German compound words such as "Postgebäude" (post office building). Today, hand-maintained word rules cover the most common cases. A general approach, splitting compound words and then reranking, will be compared with the current search once enough real questions from the tests are available.
 
 ## Step by step: what moved the numbers (text search)
 
@@ -159,7 +161,9 @@ Mitte Dezember 2026 wuchs der Bestand von 24 auf 88 Schriften. Alle Texte wurden
 | Absichtserkennung | 40 von 40 | 40 von 40 |
 | Folgefragen im Dialog | 15 von 15 | 15 von 15 |
 
-**Die Spalten sind nicht direkt vergleichbar,** weil sich Bestand und Testset gleichzeitig geändert haben. Bei Sachthemen zählt die Trefferquote nur vorher festgelegte Seiten. In einem grösseren Bestand passen mehr Stellen zu einer Frage, und jene ausserhalb der Liste zählen nicht mit. Deshalb beurteilte ein zweites Sprachmodell (Gemini 3.8 Flash) jede gelieferte Stelle zu den Sachfragen, ohne die Systemvariante zu kennen: Von 120 Stellen passen 90 zur Frage (75 %), 27 teilweise und 3 nicht. In einer von Hand geprüften Stichprobe von 12 Stellen stimmten 11 Urteile überein. Offen sind die tiefere Trefferquote bei Namen und eine Fotoanfrage, die nur noch 6 von 9 erwarteten Bildern findet.
+**Die Spalten sind nicht direkt vergleichbar,** weil sich Bestand und Testset gleichzeitig geändert haben. Bei Sachthemen zählt die Trefferquote nur vorher festgelegte Seiten. In einem grösseren Bestand passen mehr Stellen zu einer Frage, und jene ausserhalb der Liste zählen nicht mit. Deshalb beurteilte ein zweites Sprachmodell (Gemini 3.8 Flash) jede gelieferte Stelle zu den Sachfragen, ohne die Systemvariante zu kennen: Von 120 Stellen passen 90 zur Frage (75 %), 27 teilweise und 3 nicht. In einer von Hand geprüften Stichprobe von 12 Stellen stimmten 11 Urteile überein. Offen ist die tiefere Trefferquote bei Namen.
+
+**Fotosuche:** Der tiefere Wert stammt von einer der zwölf Anfragen. Der Test sucht dort mit einem allgemeineren Wort als der Chat und findet 6 von 9 erwarteten Bildern; der Chat findet alle 9. Dahinter steht eine bekannte Schwäche der Fotosuche: Allgemeine Wörter wie «Post» finden zusammengesetzte Wörter wie «Postgebäude» nicht immer. Heute decken handgepflegte Wortregeln die häufigsten Fälle ab. Ein allgemeiner Weg, zusammengesetzte Wörter zerlegen und danach ein Reranker, wird mit der heutigen Suche verglichen, sobald genug echte Fragen aus den Tests vorliegen.
 
 ## Schritt für Schritt: was die Zahlen bewegt hat (Textsuche)
 
