@@ -108,7 +108,7 @@ The quality of the answers depends mostly on how the content is prepared. The pi
 
 ## Observability
 
-Every request is logged with latency, hit count and optional rating. A report shows which questions remain open and where the system is weak. A self-hosted tracing tool such as Langfuse is planned, with personal data masked before storage. After 90 days, question texts, names and session keys are deleted automatically; an anonymous statistics row remains.
+Every request is logged with latency, hit count and optional rating. A report shows which questions remain open and where the system is weak. In addition, Langfuse (cloud, EU) records each step of a request: planning, search, reranking and answer, with duration, model and cost. Ratings from the chat are attached to the trace. The system deletes traces after about 25 days; if Langfuse is unavailable, the chat keeps working. In the own log, after 90 days, question texts, names and session keys are deleted automatically; an anonymous statistics row remains.
 
 ## Technology
 
@@ -224,7 +224,7 @@ Die Qualität der Antworten hängt vor allem davon ab, wie die Inhalte aufbereit
 
 ## Observability
 
-Jede Anfrage wird mit Antwortzeit, Trefferzahl und allfälliger Bewertung protokolliert. Ein Bericht zeigt, welche Fragen offen bleiben und wo das System schwächelt. Geplant ist ein selbst betriebenes Tracing-Werkzeug wie Langfuse, das Personendaten vor dem Speichern maskiert. Nach 90 Tagen werden Fragetexte, Namen und Sitzungskennung automatisch gelöscht; eine anonyme Statistikzeile bleibt.
+Jede Anfrage wird mit Antwortzeit, Trefferzahl und allfälliger Bewertung protokolliert. Ein Bericht zeigt, welche Fragen offen bleiben und wo das System schwächelt. Zusätzlich zeichnet Langfuse (Cloud, EU) jeden Schritt einer Anfrage auf: Planung, Suche, Reranking und Antwort, mit Dauer, Modell und Kosten. Bewertungen aus dem Chat hängen am Trace. Das System löscht Traces nach rund 25 Tagen; fällt Langfuse aus, läuft der Chat weiter. Im eigenen Protokoll werden nach 90 Tagen Fragetexte, Namen und Sitzungskennung automatisch gelöscht; eine anonyme Statistikzeile bleibt.
 
 ## Technik
 

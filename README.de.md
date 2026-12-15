@@ -76,7 +76,7 @@ Erster Wurf ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset
 | Namensregister | RapidFuzz |
 | Oberflächen | Streamlit (Web), Telegram-Bot |
 | Betrieb | Docker Compose, Traefik mit Let's Encrypt, Nginx für Bilder, Linux-Server in Europa |
-| Protokoll und Observability | SQLite, pseudonym: gesalzener Hash als Sitzungsschlüssel, keine IP-Adressen, Fragetexte nach 90 Tagen gelöscht. Geplant ist Langfuse (selbst betrieben) für Tracing |
+| Protokoll und Observability | SQLite, pseudonym: gesalzener Hash als Sitzungsschlüssel, keine IP-Adressen, Fragetexte nach 90 Tagen gelöscht. Tracing jeder Anfrage mit Langfuse (Cloud, EU), nach rund 25 Tagen gelöscht |
 
 Die Programmierschnittstelle und die Datenbank sind von aussen nicht erreichbar. Öffentlich sind nur die Web-Oberfläche und der Telegram-Webhook, dieser mit geheimem Token. Anfragen sind pro Sitzung begrenzt (Rate Limiting).
 

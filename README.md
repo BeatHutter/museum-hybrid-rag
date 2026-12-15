@@ -76,7 +76,7 @@ The first version is the state of 28 and 29 October 2026, measured with the same
 | Name register | RapidFuzz |
 | Interfaces | Streamlit (web), Telegram bot |
 | Operations | Docker Compose, Traefik with Let's Encrypt, Nginx for images, Linux server in Europe |
-| Logging and observability | SQLite, pseudonymous: salted hash as session key, no IP addresses, question texts deleted after 90 days. Langfuse (self-hosted) is planned for tracing |
+| Logging and observability | SQLite, pseudonymous: salted hash as session key, no IP addresses, question texts deleted after 90 days. Tracing of every request with Langfuse (cloud, EU), deleted after about 25 days |
 
 The API and the database are not reachable from outside. Only the web interface and the Telegram webhook are public, the latter protected by a secret token. Requests are rate-limited per session.
 

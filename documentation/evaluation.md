@@ -94,7 +94,7 @@ A model comparison during development showed the same recall for the larger gpt-
 
 - User tests with a broader group and analysis of the log: which questions remain open, where answers are rated poorly.
 - Extend the test set with real questions from the tests.
-- Tracing with Langfuse to follow each step of a request.
+- Error analysis based on the Langfuse traces and user feedback: read traces, name failure types, fix the most frequent ones first.
 
 ---
 
@@ -192,4 +192,4 @@ Ein Modellvergleich während der Entwicklung zeigte für das grössere gpt-4o di
 
 - Nutzertests mit einem breiteren Kreis und Auswertung des Protokolls: welche Fragen offen bleiben, wo Antworten schlecht bewertet werden.
 - Das Testset mit echten Fragen aus den Tests erweitern.
-- Tracing mit Langfuse, um jeden Schritt einer Anfrage nachzuverfolgen.
+- Fehleranalyse anhand der Langfuse-Traces und der Rückmeldungen: Traces lesen, Fehlerarten benennen, die häufigsten zuerst beheben.
