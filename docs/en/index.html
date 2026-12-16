@@ -129,13 +129,13 @@
         <li><div><h3>Public go-live only after clearing personality rights and copyrights</h3><p>Someone who appears in a printed booklet has not thereby agreed to a digital search that finds every name instantly. Before the chat goes public, there must therefore be a rights list per publication with the consent of the authors or their heirs, a rule for photos of living persons and a simple way to object and request deletion. For members of the society, who use the collection anyway, the chat can open earlier, with personal access and verified identity. A general overview is available under <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/legal-considerations.md" target="_blank" rel="noopener">legal considerations</a> on GitHub.</p></div></li>
         <li><div><h3>Secured interfaces</h3><p>Only the web interface and the Telegram webhook are reachable from outside, both through a reverse proxy with TLS encryption (least privilege). The programming interface and the vector database stay in the internal Docker network, and a rate limiter caps the requests per session.</p></div></li>
         <li><div><h3>Measure before changing</h3><p>Every change to ingestion, search or prompts runs through all four test suites before it is adopted. An improvement in one place must not make another worse.</p></div></li>
-        <li><div><h3>Transparency and data minimisation</h3><p>The chat states that an AI is answering and what is logged, as the EU AI Act requires for chatbots. The log stores no IP addresses, only a pseudonymous session ID, and deletes the question texts after 90 days.</p></div></li>
+        <li><div><h3>Transparency and data minimisation</h3><p>The chat states that an AI is answering and what is logged, as the EU AI Act requires for chatbots. The log stores no IP addresses, only a pseudonymous session ID, and deletes the question texts after 90 days. During the test phase, traces with questions, answers and text excerpts are also sent to Langfuse (stored in Ireland, US provider). The <a href="privacy.html">privacy policy</a> explains what this means.</p></div></li>
       </ol>
     </section>
 
     <section id="tech">
       <h2>Architecture and tech stack</h2>
-      <p class="section-lead">A request passes through six layers, from the interface to storage. Only the models run via external APIs (OpenAI directly, Google and Cohere via OpenRouter), everything else on the project's own server in Europe.</p>
+      <p class="section-lead">A request passes through six layers, from the interface to storage. The models run via external APIs (OpenAI directly, Google and Cohere via OpenRouter), tracing during the test phase via Langfuse in the EU, everything else on the project's own server in Europe.</p>
       <div class="arch">
         <div class="arch-stack">
           <div class="layer">
@@ -185,7 +185,7 @@
         <div><dt>Vector database</dt><dd>Qdrant, self-hosted in Docker, hybrid queries with reciprocal rank fusion</dd></div>
         <div><dt>Name register</dt><dd>In memory, with RapidFuzz, a library for fuzzy text matching: it recognises a name even with a typo, such as a doubled or missing letter</dd></div>
         <div><dt>Interfaces</dt><dd>Streamlit for the web chat, Telegram Bot API via a secured webhook</dd></div>
-        <div><dt>Observability</dt><dd>Own log in SQLite, pseudonymous, question texts deleted after 90 days; tracing with Langfuse (EU), deleted after about 25 days</dd></div>
+        <div><dt>Observability</dt><dd>Own log in SQLite, pseudonymous, question texts deleted after 90 days; during the test phase tracing with Langfuse (US provider, stored in Ireland), deleted after about 25 days</dd></div>
         <div><dt>Network and security</dt><dd>Traefik as reverse proxy with Let's Encrypt, internal Docker network separation, maintenance via SSH tunnel</dd></div>
         <div><dt>Platform</dt><dd>Virtual private server (VPS) at Hostinger in Europe: 2 vCPU (AMD EPYC), 8 GB RAM, 100 GB storage, Ubuntu 24.04, Docker Compose, Nginx for the photos</dd></div>
         <div><dt>Development</dt><dd>Claude Code and Claude Cowork with Claude Opus 5.5, Google Antigravity with Gemini, VS Code, Git and GitHub</dd></div>

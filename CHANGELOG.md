@@ -6,6 +6,7 @@ Alle wesentlichen Änderungen an diesem Repository. Das Format folgt [Keep a Cha
 
 ### Geändert
 
+- Datenschutzerklärung, Projektseite, README und Dokumentation (16.12.2026): Tracing mit Langfuse als Entscheid für die Testphase beschrieben, mit Hinweis auf den US CLOUD Act. «Keine Weitergabe» heisst jetzt «Kein Verkauf, keine Werbung».
 - Tracing mit Langfuse (15.12.2026): Jeder Schritt einer Anfrage ist nachvollziehbar, Bewertungen hängen am Trace. Cloud in der EU statt wie geplant selbst betrieben, Löschung nach rund 25 Tagen. Datenschutzerklärung, README und Architektur nachgeführt.
 - Rückmeldungen im Web-Chat (15.12.2026): Nach dem Daumen lassen sich freiwillig Gründe antippen und ein Kommentar schreiben. Bei bewerteten Antworten wird der Antworttext mitgespeichert und wie die Fragetexte nach 90 Tagen gelöscht. Datenschutzerklärung ergänzt.
 - Bestand von 24 auf 88 Schriften erweitert (15.12.2026): 3'101 Textabschnitte und 9'729 Namen im Register, Texterkennung für Scans. Den bisherigen Reranker (gpt-4o-mini) löst Cohere Rerank 5 Pro über OpenRouter ab, und jeder Abschnitt bekam für die Suche eine zusätzliche Einordnung. Teilfragen werden einzeln gesucht. Das Testset wurde überarbeitet und umfasst 103 Testfälle; die neuen Messwerte stehen neben jenen des MVP, mit Erklärung, warum sie nicht direkt vergleichbar sind. Projektseite, Datenschutzerklärung (Cohere als weiterer Empfänger), README und Dokumentation nachgeführt.

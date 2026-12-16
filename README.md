@@ -76,7 +76,7 @@ The first version is the state of 28 and 29 October 2026, measured with the same
 | Name register | RapidFuzz |
 | Interfaces | Streamlit (web), Telegram bot |
 | Operations | Docker Compose, Traefik with Let's Encrypt, Nginx for images, Linux server in Europe |
-| Logging and observability | SQLite, pseudonymous: salted hash as session key, no IP addresses, question texts deleted after 90 days. Tracing of every request with Langfuse (cloud, EU), deleted after about 25 days |
+| Logging and observability | SQLite, pseudonymous: salted hash as session key, no IP addresses, question texts deleted after 90 days. During the test phase, tracing of every request with Langfuse (cloud, stored in Ireland), deleted after about 25 days |
 
 The API and the database are not reachable from outside. Only the web interface and the Telegram webhook are public, the latter protected by a secret token. Requests are rate-limited per session.
 
@@ -88,6 +88,7 @@ The project follows a small set of principles, described in full on the [project
 - **Measure before adopting.** No change goes live without a run against the test set.
 - **Rights first.** The texts and photos belong to the museum. Personal rights (people named or shown in the archive) are being clarified before the system is opened to the public.
 - **Data minimisation.** The log stores no IP addresses and only a pseudonymous session key. Because a question itself may contain names, question texts are deleted automatically after 90 days, and the chat states that an AI is answering.
+- **Tracing during the test phase.** Questions, answers and text excerpts are sent to Langfuse for troubleshooting. They are stored in Ireland, but Langfuse belongs to the US company ClickHouse, Inc. Access by US authorities under the US CLOUD Act therefore cannot be ruled out. This will be reconsidered before the chat opens. Details in the [privacy policy](https://museum-rag.bh-automation.cloud/en/privacy.html).
 
 ## What is in this repository
 

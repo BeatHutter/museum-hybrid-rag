@@ -76,7 +76,7 @@ Erster Wurf ist der Stand vom 28. und 29.10.2026, gemessen mit demselben Testset
 | Namensregister | RapidFuzz |
 | Oberflächen | Streamlit (Web), Telegram-Bot |
 | Betrieb | Docker Compose, Traefik mit Let's Encrypt, Nginx für Bilder, Linux-Server in Europa |
-| Protokoll und Observability | SQLite, pseudonym: gesalzener Hash als Sitzungsschlüssel, keine IP-Adressen, Fragetexte nach 90 Tagen gelöscht. Tracing jeder Anfrage mit Langfuse (Cloud, EU), nach rund 25 Tagen gelöscht |
+| Protokoll und Observability | SQLite, pseudonym: gesalzener Hash als Sitzungsschlüssel, keine IP-Adressen, Fragetexte nach 90 Tagen gelöscht. In der Testphase Tracing jeder Anfrage mit Langfuse (Cloud, Speicherort Irland), nach rund 25 Tagen gelöscht |
 
 Die Programmierschnittstelle und die Datenbank sind von aussen nicht erreichbar. Öffentlich sind nur die Web-Oberfläche und der Telegram-Webhook, dieser mit geheimem Token. Anfragen sind pro Sitzung begrenzt (Rate Limiting).
 
@@ -88,6 +88,7 @@ Das Projekt folgt wenigen Grundsätzen, ausführlich beschrieben auf der [Projek
 - **Messen vor dem Übernehmen.** Keine Änderung geht ohne Lauf gegen das Testset live.
 - **Rechte zuerst.** Texte und Fotos gehören dem Museum. Die Persönlichkeitsrechte der im Archiv genannten oder abgebildeten Personen werden vor der Öffnung geklärt.
 - **Datenminimierung.** Das Protokoll speichert keine IP-Adressen und nur eine pseudonyme Sitzungskennung. Weil eine Frage selbst Namen enthalten kann, löscht das System die Fragetexte nach 90 Tagen automatisch, und der Chat weist darauf hin, dass eine KI antwortet.
+- **Tracing in der Testphase.** Zur Fehlersuche gehen Fragen, Antworten und Textauszüge an Langfuse. Gespeichert wird in Irland, Langfuse gehört aber zum US-Unternehmen ClickHouse, Inc. Ein Zugriff von US-Behörden gestützt auf den US CLOUD Act kann deshalb nicht ausgeschlossen werden. Vor der Öffnung des Chats wird neu entschieden. Details in der [Datenschutzerklärung](https://museum-rag.bh-automation.cloud/datenschutz.html).
 
 ## Was in diesem Repository liegt
 

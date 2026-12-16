@@ -129,13 +129,13 @@
         <li><div><h3>Public Go-live erst nach Klärung der Persönlichkeits- und Urheberrechte</h3><p>Wer in einem gedruckten Heft vorkommt, hat damit nicht einer digitalen Suche zugestimmt, die jeden Namen sofort findet. Bevor der Chat öffentlich wird, braucht es deshalb eine Rechteliste pro Schrift mit Zustimmung der Autoren oder ihrer Erben, eine Regel für Fotos lebender Personen und einen einfachen Weg für Widerspruch und Löschung. Für Vereinsmitglieder, die den Bestand ohnehin nutzen, kann der Chat früher öffnen, mit persönlichem Zugang und geprüfter Identität. Eine allgemeine Übersicht steht unter <a href="https://github.com/BeatHutter/museum-hybrid-rag/blob/main/documentation/legal-considerations.md#deutsche-fassung" target="_blank" rel="noopener">Rechtliche Punkte</a> auf GitHub.</p></div></li>
         <li><div><h3>Abgesicherte Schnittstellen</h3><p>Von aussen erreichbar sind nur die Web-Oberfläche und der Telegram-Webhook, beide über einen Reverse Proxy mit TLS-Verschlüsselung (Least Privilege). Programmierschnittstelle und Vektordatenbank bleiben im internen Docker-Netz, ein Rate Limiter begrenzt die Anfragen pro Sitzung.</p></div></li>
         <li><div><h3>Messen vor dem Ändern</h3><p>Jede Anpassung an Aufbereitung, Suche oder Prompts durchläuft vor der Übernahme alle vier Testsuiten. Eine Verbesserung an einer Stelle darf keine andere verschlechtern.</p></div></li>
-        <li><div><h3>Transparenz und Datenminimierung</h3><p>Der Chat weist darauf hin, dass eine KI antwortet und was protokolliert wird, wie es der EU AI Act für Chatbots verlangt. Das Protokoll speichert keine IP-Adressen, nur eine pseudonyme Sitzungskennung, und löscht die Fragetexte nach 90 Tagen.</p></div></li>
+        <li><div><h3>Transparenz und Datenminimierung</h3><p>Der Chat weist darauf hin, dass eine KI antwortet und was protokolliert wird, wie es der EU AI Act für Chatbots verlangt. Das Protokoll speichert keine IP-Adressen, nur eine pseudonyme Sitzungskennung, und löscht die Fragetexte nach 90 Tagen. In der Testphase gehen zudem Traces mit Fragen, Antworten und Textauszügen an Langfuse (Speicherort Irland, US-Anbieter). Was das bedeutet, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></div></li>
       </ol>
     </section>
 
     <section id="technik">
       <h2>Architektur und Tech-Stack</h2>
-      <p class="section-lead">Eine Anfrage durchläuft sechs Schichten, von der Oberfläche bis zum Speicher. Nur die Modelle laufen über externe Programmierschnittstellen (OpenAI direkt, Google und Cohere über OpenRouter), alles andere auf einem eigenen Server in Europa.</p>
+      <p class="section-lead">Eine Anfrage durchläuft sechs Schichten, von der Oberfläche bis zum Speicher. Die Modelle laufen über externe Programmierschnittstellen (OpenAI direkt, Google und Cohere über OpenRouter), das Tracing in der Testphase über Langfuse in der EU, alles andere auf einem eigenen Server in Europa.</p>
       <div class="arch">
         <div class="arch-stack">
           <div class="layer">
@@ -185,7 +185,7 @@
         <div><dt>Vektordatenbank</dt><dd>Qdrant, selbst betrieben in Docker, hybride Abfrage mit Reciprocal Rank Fusion</dd></div>
         <div><dt>Namensregister</dt><dd>Im Arbeitsspeicher, mit RapidFuzz, einer Bibliothek für unscharfen Textvergleich: Sie erkennt einen Namen auch mit Tippfehler, etwa mit doppeltem oder fehlendem Buchstaben</dd></div>
         <div><dt>Oberflächen</dt><dd>Streamlit für den Web-Chat, Telegram Bot API über einen abgesicherten Webhook</dd></div>
-        <div><dt>Observability</dt><dd>Eigenes Protokoll in SQLite, pseudonym, Fragetexte nach 90 Tagen gelöscht; Tracing mit Langfuse (EU), nach rund 25 Tagen gelöscht</dd></div>
+        <div><dt>Observability</dt><dd>Eigenes Protokoll in SQLite, pseudonym, Fragetexte nach 90 Tagen gelöscht; in der Testphase Tracing mit Langfuse (US-Anbieter, Speicherort Irland), nach rund 25 Tagen gelöscht</dd></div>
         <div><dt>Netz und Sicherheit</dt><dd>Traefik als Reverse Proxy mit Let's Encrypt, interne Docker-Netztrennung, Wartung per SSH-Tunnel</dd></div>
         <div><dt>Plattform</dt><dd>Virtueller Server (VPS) bei Hostinger in Europa: 2 vCPU (AMD EPYC), 8 GB Arbeitsspeicher, 100 GB Speicher, Ubuntu 24.04, Docker Compose, Nginx für die Fotos</dd></div>
         <div><dt>Entwicklung</dt><dd>Claude Code und Claude Cowork mit Claude Opus 5.5, Google Antigravity mit Gemini, VS Code, Git und GitHub</dd></div>
