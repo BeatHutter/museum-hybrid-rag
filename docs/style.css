@@ -110,13 +110,16 @@ h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.02
 .hero-text .lead:last-of-type { margin-bottom: 24px; }
 .hero-art { margin: 0 -24px 0 -40px; position: relative; }
 .hero-art img {
-  display: block; width: 100%; height: auto;
-  /* weicher Übergang in den hellen Hintergrund an allen vier Rändern */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 90%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 12%, #000 84%, transparent 100%);
+  display: block; width: 90%; height: auto; margin: 0 auto;
+  /* ovaler, weicher Übergang in den hellen Hintergrund; die zwei linearen
+     Verläufe verhindern harte Kanten dort, wo das Oval über das Bild hinausragt */
+  -webkit-mask-image: radial-gradient(ellipse 54% 52% at 51% 50%, #000 38%, transparent 100%),
+                      linear-gradient(to right, transparent 0, #000 8%, #000 96%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 90%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 12%, #000 84%, transparent 100%);
+          mask-image: radial-gradient(ellipse 54% 52% at 51% 50%, #000 38%, transparent 100%),
+                      linear-gradient(to right, transparent 0, #000 8%, #000 96%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
           mask-composite: intersect;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
